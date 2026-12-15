@@ -1,0 +1,553 @@
+<!DOCTYPE html>
+<html lang="en-AU">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Corella Bank: 90 Days</title>
+<meta name="description" content="A free product management escape room. Get a digital bank through a scam crisis in 90 days, then book the live Product Management masterclasses with Irene Liakos.">
+<meta property="og:title" content="Corella Bank: 90 Days, a product management escape room">
+<meta property="og:description" content="14 decisions. One scam crisis. Can your product team save the bank?">
+<meta property="og:type" content="website">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,700&family=Figtree:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE: a crisis drama in a digital bank, tense then hopeful, ending in a warm invitation to learn
+   IDEA: an escape room through Corella Bank's floors: war room, care centre, studio, engineering bay, harbour boardroom, the stage
+   PICTURE: a drawn room for every act, with clues you tap, plus a tightrope that leans as trust and value drift apart
+   COLOUR and TYPE: night-blue bank interiors lit by screens; Phronesis violet and lilac for the game frame; teal trust, coral value, gold keys; Fraunces and Figtree
+   LAYOUT: room on top, meters under it, the story card below; results, masterclass plan, then the full series and booking */
+:root{color-scheme:light dark;
+--bg:light-dark(#f6f3fc,#120c20);--panel:light-dark(#ffffff,#1d1534);--ink:light-dark(#1f1a2e,#efeaf9);
+--soft:light-dark(#5c5672,#b3aacb);--line:light-dark(#ddd5ef,#352a55);
+--violet:#3b1d6e;--indigo:#3f3c9e;--lilac:#e5dcf7;--cust:#1f9e8f;--biz:#e8613f;--key:#f2c14e}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Figtree,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{line-height:1.08;text-wrap:balance;margin:0}
+h1{font:700 clamp(30px,5.6vw,48px)/1.04 Fraunces,Georgia,serif}
+h2{font:700 clamp(22px,3.6vw,30px)/1.1 Fraunces,Georgia,serif}
+h3{font-size:18px;font-weight:800}
+a{color:inherit}
+.top{background:var(--violet);color:#f3eefc;padding:18px max(5vw,16px) 0}
+.wrap{max-width:960px;margin:0 auto}
+.brand{font-size:14px;color:#cbbdf0;margin:0 0 6px}
+.room{position:relative;margin:14px 0 0;border-radius:16px 16px 0 0;overflow:hidden;background:#0b1626;aspect-ratio:800/330}
+.room svg{position:absolute;inset:0;width:100%;height:100%;display:block}
+.roomtag{position:absolute;left:10px;bottom:4px;background:rgba(11,22,38,.82);color:#fff;font-size:12px;font-weight:700;padding:3px 8px;border-radius:8px}
+.hot{cursor:pointer}.hot:focus{outline:none}.hot:focus-visible .ring,.hot:hover .ring{stroke-width:4}
+.ring{fill:none;stroke:#f2c14e;stroke-width:2.5;animation:pulse 1.6s ease-in-out infinite}
+.seen .ring{stroke:#8fe0d4;animation:none;opacity:.6}
+@keyframes pulse{50%{opacity:.25}}
+.led{animation:blink 1.2s steps(2) infinite}.led:nth-child(3n){animation-delay:.4s}.led:nth-child(4n){animation-delay:.8s}
+@keyframes blink{50%{opacity:.2}}
+@media(prefers-reduced-motion:reduce){.ring,.led{animation:none}#walker,.bar i{transition:none}}
+.hud{display:grid;grid-template-columns:minmax(0,1.2fr) repeat(3,minmax(0,1fr));gap:12px;align-items:end;background:#160e2c;border-radius:0 0 16px 16px;padding:12px 14px 14px}
+.m{font-size:13px;color:#cbbdf0}.m b{display:block;font-size:20px;color:#fff}
+.bar{height:8px;border-radius:6px;background:#2a1650;overflow:hidden;margin-top:5px}
+.bar i{display:block;height:100%;transition:width .7s ease}
+.rope{height:54px}.rope svg{width:100%;height:100%}
+#walker{transition:transform .9s cubic-bezier(.3,1.6,.5,1);transform-origin:100px 40px}
+.keys{display:flex;flex-wrap:wrap;gap:3px;margin-top:6px}.keys span{width:11px;height:11px;border-radius:3px;background:#2a1650;border:1px solid #6a52a8}.keys span.on{background:var(--key);border-color:var(--key)}
+.ticker{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));background:#05070d;border-top:2px solid #f2c14e;font-variant-numeric:tabular-nums}
+.tk{padding:8px 12px;border-right:1px solid #1c2233;color:#9aa6bd;font-size:12px;white-space:nowrap}
+.tk:last-child{border-right:0}.tk b{display:block;color:#fff;font-size:18px}
+.tk i{font-style:normal;font-weight:700;font-size:12px;margin-left:4px}.up{color:#4ade80}.dn{color:#ff7a59}
+.acts summary{cursor:pointer;color:#cbbdf0;font-size:13px;min-height:32px;display:flex;align-items:center}
+.acts table{color:#e5dcf7;font-size:13px;margin-top:4px}.acts td,.acts th{border-color:#352a55}
+.metrics{display:flex;gap:14px;flex-wrap:wrap;font-size:14px;margin:4px 0 8px;font-variant-numeric:tabular-nums}
+@media(max-width:640px){.ticker{grid-template-columns:repeat(2,minmax(0,1fr))}.tk:nth-child(2){border-right:0}.tk:nth-child(-n+2){border-bottom:1px solid #1c2233}}
+.band{padding:clamp(20px,3.5vw,44px) max(5vw,16px)}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:clamp(18px,3vw,30px);margin-bottom:18px}
+.kicker{color:var(--soft);font-size:14px;margin:0 0 6px}
+.story p{max-width:68ch}
+.say{display:grid;grid-template-columns:44px minmax(0,1fr);gap:12px;margin:12px 0;align-items:start}
+.av{width:44px;height:44px;border-radius:50%;display:grid;place-items:center;color:#fff;font-weight:800;font-size:15px}
+.bubble{background:light-dark(#f2eefb,#271d45);border-radius:4px 14px 14px 14px;padding:10px 14px}
+.bubble b{display:block;font-size:13px;color:var(--soft)}
+.file{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:16px 0}
+.tile{border:1px solid var(--line);border-radius:12px;padding:14px;font-size:15px}
+.tile h3{font-size:15px;margin-bottom:6px;color:var(--indigo)}
+.tile ul{margin:0;padding-left:18px}.tile li{margin:4px 0}
+.cast{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:12px 0}
+.who{display:grid;grid-template-columns:40px minmax(0,1fr);gap:10px;align-items:start;font-size:14px}
+.who .av{width:40px;height:40px;font-size:14px}
+.who b{display:block;font-size:15px}
+button,.btn{font:inherit;cursor:pointer;border-radius:12px;min-height:44px;display:inline-flex;align-items:center;justify-content:center;text-decoration:none;font-weight:700;padding:10px 20px;border:0}
+button:focus-visible,.btn:focus-visible,input:focus-visible{outline:3px solid var(--key);outline-offset:2px}
+.primary{background:var(--key);color:#1f1a2e}
+.go{background:var(--indigo);color:#fff;margin-top:16px}
+.ghost{background:transparent;color:inherit;border:1.5px solid currentColor}
+.ctas{display:flex;gap:10px;flex-wrap:wrap;margin-top:16px}
+.opts{display:grid;gap:10px;margin-top:14px}
+.opt{text-align:left;font-weight:600;border:1px solid var(--line);background:var(--panel);color:var(--ink);padding:14px 16px;justify-content:flex-start}
+.opt:hover:not(:disabled){border-color:var(--indigo)}
+.opt:disabled{cursor:default;opacity:.6}.opt.pick{opacity:1;border:2px solid var(--indigo)}
+.clues{display:grid;gap:8px;margin:12px 0;padding:0;list-style:none}
+.clues li{border-left:4px solid var(--key);background:light-dark(#fff8e6,#2b2414);padding:10px 12px;border-radius:6px;font-size:15px}
+.clues li b{display:block}
+.hotlist{display:flex;flex-wrap:wrap;gap:8px}
+.hotlist button{border:1px solid var(--line);background:transparent;color:var(--ink);font-weight:600;font-size:14px;padding:8px 12px}
+.hotlist button.done{opacity:.55}
+.sort{display:grid;gap:10px;margin-top:12px}
+.sig{border:1px solid var(--line);border-radius:12px;padding:12px}
+.sig p{margin:0 0 8px}
+.letters{display:flex;gap:5px;flex-wrap:wrap}
+.letters button{min-width:40px;padding:6px 8px;border:1px solid var(--line);background:transparent;color:var(--ink)}
+.letters button[aria-pressed=true]{background:var(--indigo);color:#fff;border-color:var(--indigo)}
+.letters button.right{background:var(--cust);border-color:var(--cust);color:#fff}
+.letters button.wrong{background:var(--biz);border-color:var(--biz);color:#fff}
+table{border-collapse:collapse;width:100%;font-size:14px;margin-top:10px}
+th,td{border-bottom:1px solid var(--line);padding:8px 6px;text-align:right;white-space:nowrap}
+th:first-child,td:first-child{text-align:left;white-space:normal}
+.scroll{overflow-x:auto}
+.lock{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-top:12px}
+.lock input{font:700 22px Figtree,sans-serif;width:140px;min-height:48px;border-radius:12px;border:2px solid var(--line);background:var(--panel);color:var(--ink);padding:6px 12px}
+.result{border-radius:12px;padding:16px;margin-top:14px;background:light-dark(#e9f6f3,#12302c)}
+.result.poor{background:light-dark(#fdeee9,#33191a)}.result.ok{background:light-dark(#efecff,#231f45)}
+.delta{display:flex;gap:14px;flex-wrap:wrap;font-weight:700;margin:8px 0}
+.deeper{display:flex;gap:10px;align-items:center;justify-content:space-between;flex-wrap:wrap;margin-top:12px;padding:12px 14px;border-radius:10px;background:light-dark(var(--lilac),#2a2050);font-size:15px}
+.deeper a{font-weight:700}
+.alert{border-left:4px solid var(--biz);background:light-dark(#fff3ee,#2b1a22);padding:10px 14px;border-radius:8px;margin:12px 0}
+.pills{display:flex;gap:8px;flex-wrap:wrap;margin:14px 0}
+.pill{border:1px solid var(--line);border-radius:999px;padding:6px 12px;font-size:14px}
+.epi{margin:12px 0;padding-left:20px}.epi li{margin:8px 0}
+.plan{display:grid;gap:10px;margin:14px 0}
+.rec{display:grid;grid-template-columns:auto minmax(0,1fr);gap:12px;align-items:start;border:1px solid var(--line);border-radius:12px;padding:12px 14px}
+.num{font:700 22px Fraunces,serif;color:var(--indigo);min-width:2ch}
+.offer{background:var(--violet);color:#f3eefc;border-radius:18px;padding:clamp(18px,3vw,28px);margin-top:18px}
+.offer p{color:#dcd2f5}
+.series{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
+.series ol{margin:8px 0 0;padding-left:22px}.series li{margin:6px 0}.series .sub{font-size:14px;color:var(--soft)}
+.series a{font-weight:600;text-decoration-color:var(--indigo);text-underline-offset:3px}
+.bookcard{display:grid;grid-template-columns:150px minmax(0,1fr);gap:24px;align-items:center}
+.cover{aspect-ratio:2/3;background:var(--violet);color:#f3eefc;border-radius:4px 10px 10px 4px;padding:16px 14px;display:flex;flex-direction:column;box-shadow:inset 6px 0 0 #2a1450,0 10px 24px rgba(30,10,60,.3)}
+.cover span{font:700 19px/1.1 Fraunces,Georgia,serif}.cover small{font-size:12px;color:#cbbdf0;margin-top:8px}.cover em{margin-top:auto;font-style:normal;font-size:12px;color:var(--key);font-weight:700}
+@media(max-width:640px){.bookcard{grid-template-columns:1fr}.cover{width:130px}}
+.bookcta{margin-top:18px;padding:14px 16px;border-radius:12px;border:1px dashed var(--indigo)}
+.note{font-size:13px;color:var(--soft);margin-top:12px}
+@media(max-width:640px){.file,.cast,.series{grid-template-columns:1fr}.hud{grid-template-columns:repeat(3,minmax(0,1fr))}.rope{grid-column:1/-1;height:44px}.m b{font-size:17px}}
+</style>
+</head>
+<body>
+<header class="top"><div class="wrap">
+ <p class="brand">Phronesis Advisory · Product Circle Chat · A virtual escape room</p>
+ <h1 id="headline">Corella Bank has 90 days.</h1>
+ <div class="room" id="room"></div>
+ <div class="ticker" id="ticker"></div>
+ <div class="hud" id="hud"></div>
+</div></header>
+<main class="band"><div class="wrap">
+ <div id="app"></div>
+ <section id="series" class="card">
+  <p class="kicker">Live online · first cohort January 2027 · weekends, AU and NZ friendly</p>
+  <h2>The Product Management Masterclass series</h2>
+  <p>Ten live masterclasses, one for each chapter of Irene Liakos's book <em>Product Management: Creating, Capturing and Growing Value</em>. Every decision in Corella's story comes from one of them.</p>
+  <div class="series"><div><h3>Foundations (7)</h3><ol id="found"></ol></div><div><h3>Leadership (3)</h3><ol id="lead" start="8"></ol></div></div>
+  <div class="offer"><h3 id="ebTitle">Early bird offer</h3>
+   <p id="ebText">Book all 7 Foundations masterclasses and pay for 6. Book all 10 and get one Foundations and one Leadership masterclass free. Valid for bookings made by 31 December 2026.</p>
+   <div class="ctas"><a class="btn primary" href="https://luma.com/productcircle?tag=product+value+masterclass" target="_blank" rel="noopener">View all Product Value Masterclasses</a><a class="btn ghost" id="inv" href="mailto:irene@phronesisadvisory.com">Book all 10 by invoice</a></div>
+   <p style="font-size:14px;margin:12px 0 0">Booking for a team or want to pay by invoice? Email <b>irene@phronesisadvisory.com</b> and ask for an invoice for all 10 masterclasses.</p></div>
+  <p class="note">Taught by Irene Liakos, founder of Phronesis Advisory: 25+ years in product across Telstra, Optus, Citi, Virgin Mobile and startups, and trainer through AGSM @ UNSW, General Assembly and ICAgile.</p>
+ </section>
+ <section id="book" class="card bookcard">
+  <div class="cover" aria-hidden="true"><span>Product Management</span><small>Creating, Capturing and Growing Value</small><em>Irene Liakos</em></div>
+  <div><p class="kicker">The book behind the game · coming soon</p>
+  <h2>The product management book built around one question: where's the value?</h2>
+  <p>Every room in Corella's story follows a chapter of the book: finding value, testing it, creating it, capturing it and scaling it. Join the waitlist to hear first when it launches.</p>
+  <div class="ctas"><a class="btn primary" id="wl" href="https://forms.gle/YAGvmRvhVbCdjaxd6" target="_blank" rel="noopener">Join the book waitlist</a><a class="btn ghost" id="bk" href="https://theproductvenn.substack.com/p/the-product-management-book-built" target="_blank" rel="noopener">Read about the book</a></div></div>
+ </section>
+</div></main>
+<script>
+{
+/* ===== EDIT HERE: paste each masterclass's own Luma link in place of LUMA (LUMA = the Product Value Masterclass list) ===== */
+const LUMA="https://luma.com/productcircle?tag=product+value+masterclass";
+const EMAIL="irene@phronesisadvisory.com";
+const BOOK="https://theproductvenn.substack.com/p/the-product-management-book-built";
+const WAITLIST="https://forms.gle/YAGvmRvhVbCdjaxd6";
+const LINKS=["https://luma.com/0o0qa463","https://luma.com/8eoh0hv5","https://luma.com/a5x5quzf","https://luma.com/6f7mj538","https://luma.com/h6hbbf61","https://luma.com/pppz5z6n","https://luma.com/rsx3kyvh","https://luma.com/uy4sajpz","https://luma.com/it7y6mgp","https://luma.com/b13nahev"];
+/* Luma subtitle for each masterclass; leave "" until known */
+const SUBS=["The Mindset Shift","Know Your Landscape","Set the Anchor","Finding the Right Problem","Experiment to Impact","Deciding What to Build and When","The Scaffolding","Speaking the Language of the C-Suite","Pricing Is the Value Exchange",""];
+/* ============================================================================= */
+const INVOICE=`mailto:${EMAIL}?subject=${encodeURIComponent("Invoice request: all 10 Product Management masterclasses")}&body=${encodeURIComponent("Hi Irene,\n\nPlease send me an invoice to book all 10 Product Management masterclasses.\n\nName:\nCompany:\nEmail for the invoice:\nNumber of people:\n\nThanks")}`;
+const CH=["The Product Foundation","Understanding Context","Product Vision and Strategy","Product Discovery","Product Design and Experiment","Prioritisation and Roadmaps","Product Teams","Product Financials","Pricing and Monetisation","Transforming to the Product Operating Model"];
+const P={
+ priya:["SR","#e8613f","Sam Raman","Founder and CEO","Built Corella from a pitch deck in 2018. Brilliant on stage, hates looking slow, and decides fast."],
+ marcus:["MH","#5b6b8c","Marcus Hale","Chief Financial Officer","Twenty years at a big bank. Investors call him daily. Believes in spreadsheets, not stories."],
+ helen:["HO","#1f9e8f","Helen Okafor","Chief Risk Officer","Calm, exacting, knows the regulator well. Warned the executive team about scams a year ago."],
+ jax:["JD","#d4a017","Jax Doherty","Head of Growth","Grew Corella to a million customers with referral bonuses. Sees every problem as a campaign."],
+ mei:["ML","#8a5cd6","Mei Lin","Lead Product Designer, your trio","Quiet and sharp. Has 40 hours of customer call recordings nobody has listened to."],
+ tom:["TB","#3f8fd6","Tom Barrett","Engineering Lead, your trio","Built Corella's payments engine. Knows where every shortcut is buried."],
+ rosa:["RM","#c2477a","Rosa Martinez","Head of Customer Care","Runs 140 care agents. Hears every story first."],
+ sam:["KN","#2f9a5a","Kai Nguyen","Data Analyst","Can find the pattern in a million payments, if anyone asks."],
+ reg:["RG","#444b5a","The regulator","Supervision team","Polite, precise and unimpressed by slogans."]};
+const S0={t:50,v:50,r:14,keys:0,cust:1200000,rx:0,cost:256.8};
+const ARPU=134;
+/* business effects per option, in order: customers (thousands), other revenue ($m a year), costs ($m a year) */
+const M={
+ d1:[[5,0,0.1],[-20,0,0],[-35,0,0],[15,0,2]],
+ d3:[[0,0,1.5],[0,0,0.3],[0,0,0],[-5,0,0]],
+ d4:[[0,0,0],[0,0,0.1],[0,0,0.2],[0,0,0.05]],
+ d5:[[0,0,0],[0,0,0],[0,0,0],[0,0,0]],
+ d6:[()=>F("root")?[10,0,-2.5]:[4,0,-0.5],[-40,-2,0],[-2,0,0.1],[0,0,4]],
+ d7:[[-5,0,3],[20,0,-6],[5,0,1],[8,0,-1],[5,1,5]],
+ d8:[[-30,0,-1],[0,0,1.5],[0,0,2],[0,0,0]],
+ d9:[[0,0,3],[30,2,0],[60,3,25],[-5,0,0]],
+ d10:[[-40,0,-12],[15,0,-15],[-80,20,0],[-10,15,6]],
+ d11:[[20,18,0],[-70,12,0],[10,0,0],[-50,10,0]],
+ d12:[[10,0,0],[-20,0,5],[0,0,3],[0,0,0]],
+ d13:[[10,0,-4],[0,0,3],[0,0,6],[-10,0,1]]};
+const ACT={war:"Act 1 Crisis",care:"Act 2 Discovery",studio:"Act 3 Design",eng:"Act 4 Build",board:"Act 5 Boardroom",stage:"Act 6 Stage"};
+const rev=()=>S.cust*ARPU/1e6+S.rx;
+const snap=()=>({cust:S.cust,rev:rev(),cost:S.cost,pro:rev()-S.cost});
+const fm=v=>(v<0?"-$":"$")+Math.abs(v).toFixed(1)+"m";
+const fc=v=>(v/1e6).toFixed(2)+"m";
+let S;
+const $=id=>document.getElementById(id),app=$("app");
+const cl=v=>Math.max(0,Math.min(100,v));
+const F=k=>!!S.f[k];
+const say=(k,line)=>{const p=P[k];return `<div class="say"><span class="av" style="background:${p[1]}">${p[0]}</span><div class="bubble"><b>${p[2]}, ${p[3]}</b>${line}</div></div>`};
+
+/* ---------- ROOMS ---------- */
+const deskRow=(y,n,col)=>Array.from({length:n},(_,i)=>{const x=60+i*(680/(n-1||1));return `<rect x="${x-34}" y="${y}" width="68" height="10" rx="2" fill="${col}"/><rect x="${x-16}" y="${y-30}" width="32" height="24" rx="3" fill="#1d3a5c"/><rect x="${x-13}" y="${y-27}" width="26" height="18" fill="#4fc3f7" opacity=".55"/>`}).join("");
+const hot=(id,x,y,w,h,label)=>S.node!=="inv"?"":`<g class="hot${S.found&&S.found[id]?" seen":""}" data-hot="${id}" tabindex="0" role="button" aria-label="Examine ${label}"><rect x="${x}" y="${y}" width="${w}" height="${h}" fill="transparent"/><rect class="ring" x="${x-4}" y="${y-4}" width="${w+8}" height="${h+8}" rx="8"/></g>`;
+const ROOMS={
+ war:{name:"The war room, level 4",svg:()=>`<rect width="800" height="330" fill="#0b1626"/><rect y="250" width="800" height="80" fill="#0f2238"/>
+  <rect x="230" y="30" width="340" height="150" rx="6" fill="#071019" stroke="#23405f" stroke-width="3"/>
+  <text x="250" y="58" fill="#ff7a59" font-size="16" font-weight="800" font-family="Figtree">SCAM ALERTS · THIS QUARTER</text>
+  <polyline points="250,160 290,154 330,150 370,146 410,140 450,120 490,96 520,70 550,52" fill="none" stroke="#ff5a3c" stroke-width="4"/>
+  <text x="470" y="150" fill="#ffb199" font-size="30" font-weight="800" font-family="Figtree">+400%</text>
+  <rect x="60" y="50" width="140" height="100" rx="6" fill="#071019" stroke="#23405f" stroke-width="3"/><text x="78" y="80" fill="#9fb3c8" font-size="13" font-family="Figtree">App rating</text><text x="78" y="126" fill="#ffd166" font-size="40" font-weight="800" font-family="Figtree">2.1</text>
+  <rect x="600" y="50" width="140" height="100" rx="6" fill="#071019" stroke="#23405f" stroke-width="3"/><rect x="600" y="50" width="140" height="22" fill="#c62828"/><text x="610" y="66" fill="#fff" font-size="12" font-weight="800" font-family="Figtree">BREAKING NEWS</text><text x="612" y="98" fill="#e0e7ef" font-size="12" font-family="Figtree">"Bank let scammers</text><text x="612" y="116" fill="#e0e7ef" font-size="12" font-family="Figtree">take my savings"</text>
+  <rect x="40" y="250" width="720" height="14" fill="#1c3352"/>${deskRow(250,5,"#1c3352")}
+  <rect x="120" y="226" width="22" height="34" rx="4" fill="#111" stroke="#4fc3f7" stroke-width="2"/><circle cx="131" cy="236" r="4" fill="#4fc3f7"/>
+  <rect x="340" y="230" width="44" height="28" fill="#f5f1e6" transform="rotate(-8 362 244)"/><circle cx="374" cy="252" r="5" fill="#c62828"/>
+  <rect x="560" y="226" width="62" height="34" rx="3" fill="#2a3d55"/><rect x="565" y="230" width="52" height="24" fill="#8bd3ff" opacity=".6"/>
+  ${hot("screen",230,30,340,150,"the alert wall")}${hot("rating",60,50,140,100,"the app rating screen")}${hot("phone",114,222,34,44,"the ringing phone")}${hot("letter",332,224,60,40,"the letter on the desk")}${hot("laptop",554,220,74,46,"the CFO's laptop")}`},
+ care:{name:"Customer care centre, level 2",svg:()=>`<rect width="800" height="330" fill="#1b1a2e"/><rect y="230" width="800" height="100" fill="#252342"/>
+  <rect x="250" y="24" width="300" height="80" rx="8" fill="#0d0c1a" stroke="#3b3866" stroke-width="3"/><text x="270" y="54" fill="#cfc8ff" font-size="15" font-family="Figtree">Calls waiting</text><text x="270" y="92" fill="${F("blamed")?"#ff6b4a":F("apology")?"#7fe0b0":"#ffd166"}" font-size="34" font-weight="800" font-family="Figtree">${F("blamed")?"3,402":F("apology")?"412":"1,284"}</text><text x="420" y="54" fill="#cfc8ff" font-size="15" font-family="Figtree">Avg wait</text><text x="420" y="92" fill="#fff" font-size="34" font-weight="800" font-family="Figtree">${F("blamed")?"52m":F("apology")?"6m":"21m"}</text>
+  ${[0,1,2].map(r=>Array.from({length:6},(_,i)=>{const x=80+i*128,y=170+r*46;return `<rect x="${x-40}" y="${y}" width="80" height="8" fill="#3b3866"/><circle cx="${x}" cy="${y-14}" r="11" fill="#6a5fb0"/><path d="M${x-13} ${y-16} a13 13 0 0 1 26 0" stroke="#f2c14e" stroke-width="3" fill="none"/>`}).join("")).join("")}`},
+ studio:{name:"Design studio, level 3",svg:()=>`<rect width="800" height="330" fill="#f1ece3"/><rect y="260" width="800" height="70" fill="#d9cfbf"/>
+  <rect x="50" y="30" width="420" height="200" rx="6" fill="#fff" stroke="#c9bfae" stroke-width="3"/>
+  ${["#ffd166","#9be7c4","#ffb3c7","#a0c4ff","#ffd166","#cdb4ff","#9be7c4","#ffb3c7","#a0c4ff","#ffd166","#cdb4ff","#9be7c4"].map((c,i)=>`<rect x="${74+(i%6)*64}" y="${56+Math.floor(i/6)*70}" width="50" height="50" fill="${c}" transform="rotate(${(i%3-1)*3} ${99+(i%6)*64} ${81+Math.floor(i/6)*70})"/>`).join("")}
+  <text x="74" y="210" fill="#6b6255" font-size="14" font-family="Figtree">Where could the scam have been stopped?</text>
+  <rect x="560" y="26" width="150" height="270" rx="22" fill="#1d1534"/><rect x="572" y="46" width="126" height="230" rx="10" fill="#fff"/>
+  <rect x="584" y="66" width="102" height="10" rx="5" fill="#3f3c9e"/><text x="584" y="104" fill="#1d1534" font-size="13" font-weight="800" font-family="Figtree">Pause and check</text>
+  <text x="584" y="124" fill="#5c5672" font-size="10" font-family="Figtree">Did someone call you</text><text x="584" y="138" fill="#5c5672" font-size="10" font-family="Figtree">and ask you to move</text><text x="584" y="152" fill="#5c5672" font-size="10" font-family="Figtree">your money?</text>
+  <rect x="584" y="200" width="102" height="26" rx="8" fill="#1f9e8f"/><rect x="584" y="234" width="102" height="26" rx="8" fill="#e5dcf7"/>`},
+ eng:{name:"Engineering bay, level 1",svg:()=>`<rect width="800" height="330" fill="#08111c"/><rect y="270" width="800" height="60" fill="#0d1a2a"/>
+  ${[0,1,2,3].map(k=>`<rect x="${40+k*92}" y="30" width="76" height="240" rx="4" fill="#111f30" stroke="#1f3550" stroke-width="2"/>${Array.from({length:10},(_,i)=>`<rect x="${48+k*92}" y="${42+i*22}" width="60" height="14" fill="#16283d"/><circle class="led" cx="${100+k*92}" cy="${49+i*22}" r="3" fill="${i%4?"#4ade80":"#f2c14e"}"/>`).join("")}`).join("")}
+  <rect x="440" y="60" width="320" height="190" rx="8" fill="#030a12" stroke="#1f3550" stroke-width="3"/>
+  ${["$ git log --oneline payments-engine","a91c2 instant payments: no hold","7d03e TODO: payee risk check","$ deploy pause-check --canary 5%","...","build passing"].map((l,i)=>`<text x="458" y="${92+i*26}" fill="${i===5?"#4ade80":"#8fd3a8"}" font-size="14" font-family="ui-monospace,monospace">${l}</text>`).join("")}`},
+ board:{name:"The boardroom, level 12",svg:()=>`<rect width="800" height="330" fill="#1a1a2a"/>
+  <rect x="40" y="20" width="720" height="170" fill="#ff9a6b"/><rect x="40" y="20" width="720" height="90" fill="#7a4fa0" opacity=".55"/>
+  <rect x="40" y="140" width="720" height="50" fill="#2b4f7a"/>
+  <path d="M120 140 Q260 40 400 140" stroke="#2a2340" stroke-width="7" fill="none"/><line x1="120" y1="140" x2="400" y2="140" stroke="#2a2340" stroke-width="5"/>
+  ${[150,190,230,270,310,350].map(x=>`<line x1="${x}" y1="${140-Math.sqrt(Math.max(0,1-((x-260)/140)**2))*92}" x2="${x}" y2="140" stroke="#2a2340" stroke-width="2"/>`).join("")}
+  <path d="M520 140 Q540 92 566 140Z M550 140 Q574 82 606 140Z M590 140 Q610 100 636 140Z" fill="#f4efe6"/>
+  <rect x="40" y="20" width="720" height="170" fill="none" stroke="#11111c" stroke-width="10"/><line x1="280" y1="20" x2="280" y2="190" stroke="#11111c" stroke-width="6"/><line x1="520" y1="20" x2="520" y2="190" stroke="#11111c" stroke-width="6"/>
+  <path d="M160 330 L300 206 L500 206 L640 330Z" fill="#4a2e22"/><path d="M300 206 L500 206 L520 222 L280 222Z" fill="#5d3a2b"/>
+  ${[0,1,2,3].map(i=>`<rect x="${238-i*30}" y="${222+i*26}" width="34" height="30" rx="6" fill="#121224"/><rect x="${528+i*30}" y="${222+i*26}" width="34" height="30" rx="6" fill="#121224"/>`).join("")}`},
+ stage:{name:"The stage: hearing room and town hall",svg:()=>`<rect width="800" height="330" fill="#0c0a16"/>
+  <polygon points="350,0 450,0 560,250 240,250" fill="#fff6d6" opacity=".12"/>
+  <rect x="0" y="240" width="800" height="20" fill="#2a2140"/>
+  <rect x="362" y="160" width="76" height="82" fill="#3b1d6e"/><circle cx="400" cy="190" r="14" fill="#1f9e8f"/><text x="400" y="226" fill="#fff" font-size="12" font-weight="800" text-anchor="middle" font-family="Figtree">CORELLA</text>
+  <circle cx="400" cy="124" r="14" fill="#f2c14e"/><rect x="388" y="138" width="24" height="26" rx="6" fill="#f2c14e"/>
+  ${[0,1,2].map(r=>Array.from({length:14},(_,i)=>`<circle cx="${30+i*57+(r%2)*28}" cy="${280+r*20}" r="12" fill="${["#3b3366","#2e2852","#463c78"][r]}"/>`).join("")).join("")}`}
+};
+function drawRoom(id){
+ const r=ROOMS[id];$("room").innerHTML=`<svg viewBox="0 0 800 330" preserveAspectRatio="xMidYMid meet" aria-hidden="${id==="war"&&S.node==="inv"?"false":"true"}">${r.svg()}</svg><span class="roomtag">${r.name}</span>`;
+ $("room").querySelectorAll(".hot").forEach(g=>{const f=()=>examine(g.dataset.hot);g.addEventListener("click",f);g.addEventListener("keydown",e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();f()}})});
+}
+function actTable(){const rows=[...S.acts,["Now",snap()]];return `<table><tr><th>Stage</th><th>Revenue</th><th>Costs</th><th>Profit</th><th>Customers</th></tr>${rows.map(([l,x])=>`<tr><td>${l}</td><td>${fm(x.rev)}</td><td>${fm(x.cost)}</td><td>${fm(x.pro)}</td><td>${fc(x.cust)}</td></tr>`).join("")}</table>`}
+function hud(){
+ const tilt=Math.max(-24,Math.min(24,(S.v-S.t)*0.6));
+ const total=SCORED.length;
+ const now=snap(),pv=S.prev||now;
+ const arrow=(d,good,f)=>Math.abs(d)<1e-6?"":`<i class="${(d>0)===good?"up":"dn"}">${d>0?"▲":"▼"} ${f(Math.abs(d)).replace("-","")}</i>`;
+ $("ticker").innerHTML=[["Revenue (a year)",fm(now.rev),arrow(now.rev-pv.rev,true,fm)],["Costs (a year)",fm(now.cost),arrow(now.cost-pv.cost,false,fm)],["Profit (a year)",fm(now.pro),arrow(now.pro-pv.pro,true,fm)],["Customers",fc(now.cust),arrow(now.cust-pv.cust,true,v=>(v/1000).toFixed(0)+"k")]].map(([l,v,a])=>`<div class="tk">${l}<b>${v}${a}</b></div>`).join("");
+ $("hud").innerHTML=`<div class="rope"><svg viewBox="0 0 200 60" aria-hidden="true"><path d="M4 44 Q100 52 196 44" stroke="#e5dcf7" stroke-width="2" fill="none"/><g id="walker" style="transform:rotate(${tilt}deg)"><line x1="60" y1="26" x2="140" y2="26" stroke="#e5dcf7" stroke-width="3" stroke-linecap="round"/><circle cx="60" cy="26" r="4" fill="#1f9e8f"/><circle cx="140" cy="26" r="4" fill="#e8613f"/><circle cx="100" cy="12" r="6" fill="#f2c14e"/><path d="M100 18 L100 36 M100 24 L90 28 M100 24 L110 28 M100 36 L95 46 M100 36 L105 46" stroke="#e5dcf7" stroke-width="3" stroke-linecap="round"/></g></svg></div>`+
+ [["Customer trust",S.t,"var(--cust)",S.t],["Business value",S.v,"var(--biz)",S.v],["Runway",S.r+" months","var(--key)",S.r/S0.r*100]].map(([n,v,c,w])=>`<div class="m">${n}<b>${v}</b><div class="bar"><i style="width:${Math.max(0,Math.min(100,w))}%;background:${c}"></i></div></div>`).join("")+
+ `<div class="m" style="grid-column:1/-1">Keys ${S.keys} of ${total}, you need 9 to leave the building<div class="keys">${SCORED.map((_,k)=>`<span class="${k<S.keys?"on":""}"></span>`).join("")}</div></div><details class="acts" style="grid-column:1/-1"${S.actsOpen?" open":""}><summary>The numbers, act by act</summary><div class="scroll">${actTable()}</div></details>`;
+ $("hud").querySelector(".acts").addEventListener("toggle",e=>S.actsOpen=e.target.open);
+}
+
+/* ---------- STORY ---------- */
+const PESTEL=[
+ ["AI voice cloning makes impersonation calls convincing; instant payments leave no time to recall money.","T"],
+ ["Investors now ask where deposits are lent and want sustainability reporting.","En"],
+ ["The regulator issues a formal notice: a scam remediation plan in 90 days, or conditions on the licence.","L"],
+ ["Trust in digital banks is falling after scam headlines; older Australians are targeted most.","S"],
+ ["Government signals tougher scam-prevention duties for banks, telcos and digital platforms.","P"],
+ ["Interest rates stay high, households are squeezed and venture funding has dried up.","Ec"]];
+const LET=[["P","Political"],["Ec","Economic"],["S","Social"],["T","Technological"],["En","Environmental"],["L","Legal"]];
+const RICE=[["Copy the Big Four's Scam Shield",1200000,0.25,"50%",4,75000,"Off strategy"],["Pause and check for all customers",90000,3,"80%",2,108000,"On strategy"],["Dark mode",600000,0.25,"90%",1,135000,"Off strategy"],["Payee name check",300000,1,"80%",3,80000,"On strategy"],["Crypto trading (Jax's pick)",50000,2,"50%",5,10000,"Off strategy"]];
+const N={
+ intro:{type:"intro",room:"war"},
+ file:{type:"file",room:"war"},
+ inv:{type:"inv",room:"war",next:"d1",clues:{
+  screen:["The alert wall","3,412 scam reports this quarter, up 400%. Kai has flagged one line: 78% involve a first-time payee and a payment over $5,000."],
+  phone:["The ringing phone","Margaret's radio interview, on loop: “He knew my name and my last purchase. He said my money was in danger and I had to move it to a safe account. The app never once asked if I was sure.”"],
+  letter:["The letter on the desk","From the regulator: Corella has 90 days to present a credible scam remediation plan. If not, conditions may be placed on its banking licence."],
+  rating:["The app rating screen","4.7 stars a month ago. 2.1 today. Top review: “Bank of the scammers.”"],
+  laptop:["The CFO's laptop","An email from the lead investor: “No path to profit in 12 months, no Series E.” Corella burns $8 million a month."]}},
+ d1:{type:"choice",room:"war",ch:1,kicker:"Act 1 · The crisis · 9:40am",q:"Sam wants Corella's public response by 11am. What do you recommend?",
+  says:[["priya","Whatever we say, we cannot look slow. Nimbus is already running ads."],["helen","Has anyone actually spoken to Margaret?"],["jax","Give me $2 million and I'll drown this story in a campaign."]],
+  opts:[
+   {t:"Call Margaret today, reimburse her, apologise publicly and commit to a fix within 30 days",e:{t:12,v:-4,r:0},q:"best",f:"apology",o:"Helen calls Margaret herself. Margaret's daughter posts: “They actually called.” The story turns. Marcus winces at the $86,000."},
+   {t:"Say nothing until Legal finishes its review",e:{t:-10,v:0,r:0},q:"poor",f:"silent",o:"Silence reads as guilt. The evening news reports that Corella “declined to comment”. The regulator notices."},
+   {t:"Post a reminder that customers must never share their details",e:{t:-16,v:-2,r:0},q:"poor",f:"blamed",o:"The post is shared 40,000 times under “Corella blames a 71-year-old”. Rosa's agents take abuse all day."},
+   {t:"Back Jax: a “We've Got Your Back” campaign with a $50 security bonus",e:{t:-6,v:-6,r:-1},q:"poor",f:"spin",o:"The ad airs right after Margaret's story. Sign-ups rise, and so do scam reports from brand new accounts."}],
+  lesson:"Product thinking starts with value for the customer and the business together. For a bank, trust is the product, so protecting it is a product decision, not a PR task.",next:"pestel"},
+ pestel:{type:"pestel",room:"war",ch:2,kicker:"Act 1 · Read the room",q:"Helen drops six signals on the table. Sort each into its PESTEL force before the strategy meeting.",
+  says:[["helen","If we don't understand the forces around us, we'll solve the wrong problem very efficiently."]],
+  lesson:"Context shapes every product decision. A PESTEL scan shows which forces you can use, which you must respect and which will change the game, before you commit to a strategy.",next:"d3"},
+ d3:{type:"choice",room:"war",ch:3,kicker:"Act 1 · The CEO's demand · 2pm",q:"The Big Four have just launched “Scam Shield”. How do you respond to Sam?",
+  says:[["priya","I want our own Scam Shield live in two weeks. Every week we wait, we bleed customers."],["marcus","And keep it cheap. We have 14 months of cash."]],
+  opts:[
+   {t:"Agree: copy Scam Shield and ship it in two weeks",e:{t:-4,v:2,r:-1},q:"poor",f:"rushed",o:"The team works the weekend. Nobody yet knows what actually stops a scam."},
+   {t:"Propose a strategy: be the bank that stops scams at the moment of payment. Two-week discovery sprint, then a live test, with a Friday update to Sam",e:{t:6,v:5,r:-1},q:"best",f:"strategy",o:"Sam pauses. “Friday updates. Don't make me regret it.” The team now has a strategy that names the critical problem."},
+   {t:"Take it to the board over Sam's head",e:{t:0,v:-4,r:-1},q:"poor",f:"priyaCold",o:"The board asks why the Head of Product cannot align with the CEO. Sam is cool towards you for weeks."},
+   {t:"Refuse to build anything until the problem is fully understood",e:{t:2,v:-6,r:-1},q:"poor",f:"priyaCold",o:"Right instinct, wrong delivery. Sam hears “no” and stops listening."}],
+  lesson:"Strategy is a choice about where to focus, built on the critical problem in front of you. Copying a competitor's feature is not a strategy, and neither is saying no without an alternative.",next:"care"},
+ care:{type:"story",room:"care",kicker:"Act 2 · The customer care centre",title:"Week 2. The phones have not stopped.",
+  body:()=>F("blamed")?"After the “don't share your details” post, 3,400 calls are waiting. Two agents resigned this morning.":F("apology")?"Since Margaret was called and reimbursed, the queue has eased. For the first time in a week, a caller said thank you.":"The queue is long and the mood is grim. Customers keep asking the same thing: could this happen to me?",
+  says:()=>[["rosa",F("blamed")?"My team is wearing the blame for that post. Please tell me we're going to listen properly now.":"Every call starts the same way: a phone call that sounded like us. Then panic. Then a payment."],["mei","I have 40 hours of recordings. Nobody has listened to them. Let's start there."]],next:"d4"},
+ d4:{type:"choice",room:"care",ch:4,kicker:"Act 2 · Discovery",q:"Who do you learn from first?",
+  says:[["sam","I can pull any group you want: victims, near-misses, or everyday customers paying someone new."]],
+  opts:[
+   {t:"Only the scam victims",e:{t:3,v:0,r:0},q:"ok",o:"Powerful stories, but you only see the end of each scam, not where it could have been stopped."},
+   {t:"A mix: victims, near-misses who stopped in time, and everyday customers paying new payees",e:{t:7,v:2,r:0},q:"best",f:"mixed",o:"The near-misses are gold. Three of them hesitated at exactly the same moment."},
+   {t:"Survey all 1.2 million customers",e:{t:-2,v:-2,r:-1},q:"poor",o:"11% reply. Most say “make it safer but don't slow me down”. You knew that already."},
+   {t:"Let AI summarise all 40 hours and share the summary with leadership",e:{t:2,v:1,r:0},q:"ok",o:"Fast and useful for themes, but it flattens the moment Margaret's voice broke. Mei insists you listen to six calls yourselves."}],
+  lesson:"Discovery is about learning where value is created or lost. Talk to the people at different points in the journey, including those who nearly failed, and use AI to help synthesis, not to replace listening.",next:"d5"},
+ d5:{type:"choice",room:"care",ch:4,kicker:"Act 2 · The pattern",q:()=>`Kai lays four insight cards on the table. Which one explains the scams?${F("mixed")?" The near-miss calls make one of them stand out.":" Without the near-miss calls, two cards look equally likely."}`,
+  says:[["mei","Whatever we choose here decides what we build next. Choose carefully."]],
+  opts:[
+   {t:"Victims use weak passwords",e:{t:-4,v:-2,r:0},q:"poor",o:"No accounts were hacked. Every victim sent the money themselves."},
+   {t:"Scammers create panic by phone, then coach the victim to pay a new payee instantly, and nothing in the app interrupts that moment",e:{t:6,v:3,r:0},q:"best",f:"root",o:"That is the moment of truth. The scam happens in a two-minute window that Corella controls."},
+   {t:"Older customers do not understand banking apps",e:{t:-6,v:-2,r:0},q:"poor",o:"The near-misses include several people over 70 who stopped in time. Stereotypes hide the real cause."},
+   {t:"Instant payments are simply too fast",e:{t:0,v:0,r:0},q:"ok",o:"True for these moments, but almost every instant payment is wanted. Speed is the value customers pay for."}],
+  lesson:"Synthesis turns many stories into one problem worth solving. Look for the moment where the customer's job breaks down, and test your insight against the cases that do not fit.",next:"studio"},
+ studio:{type:"story",room:"studio",kicker:"Act 3 · The design studio",title:()=>F("rushed")?"Week 3. The two-week Scam Shield went live yesterday.":"Week 3. The wall is covered in sticky notes.",
+  body:()=>F("rushed")?"It blocks every payment over $1,000 to a new payee. Dev's rent was blocked twice. Luca could not pay his coffee supplier. 9,000 complaints arrived overnight, and scams still got through on smaller payments.":"Mei has mapped every step of a scam onto the wall. The red notes cluster around one moment: the first payment to someone new, made in a hurry, often while still on the phone.",
+  says:()=>F("rushed")?[["tom","We built what we were told to build. Now we need to build what works."],["priya","Fix it. Quietly, if possible."]]:[["mei","I've sketched something. It costs the customer two minutes, but only when it matters."]],next:"d6"},
+ d6:{type:"choice",room:"studio",ch:5,kicker:"Act 3 · Design the experiment",q:()=>F("rushed")?"Roll back the blunt shield, then decide what to test instead.":"What do you test?",
+  says:[["tom","A clickable prototype takes two days. A live 5% test takes two weeks. Anything bigger is months."]],
+  opts:[
+   {t:"“Pause and check”: for a first-time payee over $5,000, a short hold, a plain warning that quotes the scammer's own script, and one tap to call Corella back. Test with 5% of customers for four weeks",e:()=>F("root")?{t:10,v:5,r:-1}:{t:5,v:2,r:-1},q:"best",f:"pause",o:()=>F("root")?"Scam losses in the test group fall 61%. Only 1 in 200 genuine payments is paused, and most customers say it felt reassuring.":"Losses fall 22%. You targeted the right moment, but missed the phone-call signal your insight work could have found."},
+   {t:"Block all new payees over $1,000 for 24 hours",e:{t:-8,v:-6,r:0},q:"poor",f:"blunt",o:"Scams drop, and so do payments. Luca moves his business account to Nimbus."},
+   {t:"Email every customer a scam awareness guide",e:{t:-1,v:0,r:0},q:"poor",o:"Open rate 14%. Scammers now start their calls with: “Ignore the email from Corella.”"},
+   {t:"Build an AI model to score every payment before testing anything",e:{t:3,v:-4,r:-3},q:"ok",o:"Promising, but four months before you learn anything. The runway ticks."}],
+  lesson:"A good experiment tests one clear, falsifiable hypothesis at the riskiest point, with the smallest audience and a success measure set in advance.",next:"eng"},
+ eng:{type:"story",room:"eng",kicker:"Act 4 · The engineering bay",title:"Week 7. Everyone wants something built next.",
+  body:()=>`${F("pause")?"Pause and check works in the test.":"The test results are thin."} Now every executive has a favourite item for the backlog, and Tom's team can only build two things this quarter.`,
+  says:[["jax","Crypto trading. Gen Z will love it."],["tom","Show me the numbers and I'll build whatever wins."]],next:"d7"},
+ d7:{type:"rice",room:"eng",ch:6,kicker:"Act 4 · Prioritise",q:"Score the backlog with RICE, then choose what goes first.",
+  says:[["sam","Reach is customers per quarter. Impact is from 0.25 to 3. Effort is person-months."]],
+  opts:[
+   {t:"Copy the Big Four's Scam Shield",e:{t:-4,v:-2,r:-1},q:"poor",o:"A low score and off strategy. You would be building someone else's product."},
+   {t:"Pause and check for all customers",e:{t:8,v:5,r:0},q:"best",f:"rollout",o:"The highest scoring item that serves the strategy. Prioritisation and strategy agree."},
+   {t:"Dark mode",e:{t:1,v:-2,r:0},q:"ok",o:"Top raw score, but it does nothing for the problem that could close the bank. Filter by strategy first, then score."},
+   {t:"Payee name check",e:{t:4,v:2,r:-1},q:"ok",o:"On strategy and worthwhile. It makes a strong second item."},
+   {t:"Crypto trading",e:{t:-6,v:-3,r:-1},q:"poor",o:"Helen asks, very calmly, whether you have read the regulator's letter."}],
+  lesson:"Filter ideas against the vision and strategy first, then prioritise what remains by customer and business value. A score is an input to a decision, never the decision.",next:"d8"},
+ d8:{type:"choice",room:"eng",ch:7,kicker:"Act 4 · The AI offer",q:"An offshore AI vendor can deliver a scam-detection model in three weeks if Corella sends a year of customer transaction data. What do you do?",
+  says:[["tom","Their model is good. Their data handling, I'm less sure."],["helen","Privacy rules are tightening. If this goes wrong, it's a second front page."]],
+  opts:[
+   {t:"Send the data. Speed matters most right now",e:{t:-10,v:2,r:0},q:"poor",f:"leak",o:"The model works. Then a journalist asks where Corella's customer data went."},
+   {t:"Form one team of product, design, engineering, data and risk that owns the outcome “reduce scam losses”, and build the model on de-identified data with Helen's team in the room",e:{t:6,v:3,r:-1},q:"best",f:"team",o:"Slower by a month, but the team owns it end to end, and the risk team stops being the department of no."},
+   {t:"Hand AI to a separate innovation lab",e:{t:0,v:-3,r:-1},q:"poor",o:"The lab builds a brilliant demo. The core team never adopts it."},
+   {t:"Skip AI entirely",e:{t:0,v:-1,r:0},q:"ok",o:"Safe for now, but scammers already use AI voice clones. You will fall behind."}],
+  lesson:"Empowered product teams own problems, not tasks. When AI is part of the product, the team must own its value and its risks, including how customer data is used.",next:"d9"},
+ d9:{type:"choice",room:"eng",ch:3,kicker:"Act 4 · Plot twist",q:"Nimbus launches a “Zero Scam Guarantee” and hires two of Tom's engineers. How does Corella respond?",
+  says:[["jax","Match them and beat them. A 5.5% savings rate, today."],["marcus","Over my dead spreadsheet."]],
+  opts:[
+   {t:"Copy Nimbus feature for feature",e:{t:-2,v:-4,r:-1},q:"poor",o:"Always a step behind, and Nimbus sets the agenda."},
+   {t:"Double down where Corella is different: gig workers and small businesses who need instant payments most, protected at the risky moment",e:{t:4,v:6,r:0},q:"best",f:"focus",o:"Dev and Luca's segments become the heart of the story. Nimbus has no answer for small business."},
+   {t:"Start a price war with a 5.5% savings rate",e:{t:2,v:-10,r:-1},q:"poor",o:"Deposits flood in at a loss. Marcus stops speaking to Jax."},
+   {t:"Ignore Nimbus",e:{t:0,v:-2,r:0},q:"ok",o:"Focus is good, but customers are asking you to explain the difference."}],
+  lesson:"Strategy means choosing where to play and how to win. Know your competitors well enough to decide where not to follow them.",next:"board"},
+ board:{type:"story",room:"board",kicker:"Act 5 · The boardroom",title:"Week 10. The board meets at 4pm.",
+  body:()=>`The harbour is orange through the glass. ${F("priyaCold")?"Sam barely looks at you.":"Sam gives you a small nod."} Marcus slides a locked board pack across the table.`,
+  says:[["marcus","The pack opens with one number: contribution per customer per year. If you can't work it out, you shouldn't be in this room."]],next:"lock"},
+ lock:{type:"lock",room:"board",ch:8,kicker:"Act 5 · Crack the board pack",q:"Enter the contribution per customer per year (whole dollars).",
+  lesson:"Keep score. Contribution shows what each customer is worth after the costs of serving them, which is the number that decides whether growth makes the business healthier or sicker.",next:"d10"},
+ d10:{type:"choice",room:"board",ch:8,kicker:"Act 5 · The money",q:"The investors want a path to profit in 12 months. Which lever do you pull?",
+  says:[["marcus","Fastest lever. Go."],["rosa","Please don't say my team."]],
+  opts:[
+   {t:"Cut customer care by 30%",e:{t:-10,v:5,r:2},q:"poor",f:"cutcare",o:"Wait times hit 47 minutes. Scammers start posing as Corella's “priority support line”."},
+   {t:"Stop scam losses and churn: every scam stopped saves a reimbursement and keeps a customer. Stop paying referral bonuses to accounts that leave within 90 days",e:{t:4,v:9,r:3},q:"best",f:"unit",o:"Contribution per customer rises, and so does trust. Marcus updates the model twice and still likes the answer."},
+   {t:"Add a monthly fee to every account",e:{t:-8,v:5,r:2},q:"poor",o:"Revenue rises. So do account closures."},
+   {t:"Push personal loans to every customer",e:{t:-5,v:4,r:1},q:"poor",o:"Loan sales jump, then so do late payments. Helen goes pale."}],
+  lesson:"Product financials connect product decisions to the P&L. Reducing losses and churn often beats cutting costs that customers feel.",next:"d11"},
+ d11:{type:"choice",room:"board",ch:9,kicker:"Act 5 · The price",q:"Sam: “Customers trust us again. Can we charge for it?”",
+  says:[["priya","Nimbus gives their guarantee away. What's ours worth?"]],
+  opts:[
+   {t:"Keep scam protection free for everyone. Launch Corella Plus at $6 a month for small businesses and gig workers: a scam-loss guarantee, priority call-back and invoicing tools",e:{t:5,v:10,r:1},q:"best",f:"plus",o:"Safety stays free; Plus is for people who want more. Protection becomes Corella's competitive advantage, and the message is clear."},
+   {t:"Charge $3 a month for scam protection",e:{t:-12,v:5,r:0},q:"poor",o:"Headline: “Corella charges customers not to be robbed.”"},
+   {t:"Keep everything free",e:{t:3,v:-4,r:0},q:"ok",o:"Customers are happy, but you have left the value you created on the table."},
+   {t:"Raise fees quietly in the next terms update",e:{t:-9,v:5,r:0},q:"poor",o:"A customer finds it on page 31. Then everyone does."}],
+  lesson:"Price the value exchange. Charge for what your best customers value most, keep the essentials fair, and pair any change with a clear value communications strategy.",next:"stage"},
+ stage:{type:"story",room:"stage",kicker:"Act 6 · The stage",title:"Day 88. Two rooms, one day.",
+  body:()=>`At 10am you present to the regulator. At 3pm Sam hands you the microphone at the all-staff town hall. ${F("silent")||F("blamed")?"The regulator's team has not forgotten Corella's first week.":F("apology")?"The regulator's team mentions the call to Margaret before you sit down.":""}`,
+  says:()=>[["reg",F("silent")?"You declined to comment for three weeks. Convince us that has changed.":F("blamed")?"Your first public statement blamed the customer. Explain why we should trust this plan.":"Show us what you have learned, and what you will do next."]],next:"d12"},
+ d12:{type:"choice",room:"stage",ch:2,kicker:"Act 6 · The hearing",q:"How do you present Corella's remediation plan?",
+  says:[["helen","They can tell the difference between a plan and a performance."]],
+  opts:[
+   {t:"Show the data, the test results, what failed, and a 90-day roadmap with measures you will report every month",e:()=>F("pause")?{t:6,v:5,r:0}:{t:3,v:2,r:0},q:"best",f:"open",o:()=>F("pause")?"The 61% fall in losses does the talking. No licence conditions, with monthly reporting.":"Your openness lands, but the evidence is thin. Corella gets 60 more days and monthly check-ins."},
+   {t:"Let the lawyers lead with the minimum disclosure",e:{t:-6,v:-6,r:-1},q:"poor",f:"conditions",o:"Conditions are placed on Corella's licence. It is in tomorrow's papers."},
+   {t:"Promise to stop every scam by June",e:{t:-4,v:-2,r:0},q:"poor",o:"You have set a target nobody can meet. The regulator writes it down."},
+   {t:"Argue scams are an industry problem that telcos and platforms must fix",e:{t:0,v:-1,r:0},q:"ok",o:"Partly true, and they agree others must act. But they asked about your plan."}],
+  lesson:"Understanding context includes the regulators, partners and stakeholders who shape what is possible. Evidence and transparency build more trust than promises.",next:"d13"},
+ d13:{type:"choice",room:"stage",ch:10,kicker:"Act 6 · The town hall",q:"Sam asks you, in front of 420 staff: “How do we make sure this never happens to us again?”",
+  says:[["priya","Be honest. They'll know if you're not."]],
+  opts:[
+   {t:"Move to a product operating model: long-lived teams that own outcomes like scam losses and customer trust, funded by outcome rather than project, with risk built into every team",e:{t:5,v:6,r:0},q:"best",f:"pom",o:"Applause from engineering. A slow nod from Helen. Sam asks you to lead the change."},
+   {t:"Create a Scam Committee that approves every release",e:{t:1,v:-5,r:-1},q:"poor",o:"Releases slow to a crawl. Scammers do not have a committee."},
+   {t:"Hire a consultancy to run a transformation program",e:{t:0,v:-6,r:-1},q:"poor",o:"The slides are beautiful. Nothing changes in the teams."},
+   {t:"Set a target for features shipped each quarter",e:{t:-4,v:-2,r:0},q:"poor",o:"You have just rebuilt the feature factory that let this happen."}],
+  lesson:"Lasting change comes from how the organisation works: empowered teams, outcome funding and shared ownership of value. That is the shift to the product operating model.",next:"end"},
+ end:{type:"end",room:"stage"}
+};
+const SCORED=Object.keys(N).filter(k=>["choice","pestel","rice","lock"].includes(N[k].type));
+const ORDER=Object.keys(N);
+const val=(x)=>typeof x==="function"?x(S):x;
+
+/* ---------- ENGINE ---------- */
+function reset(){S={...S0,f:{},log:[],node:"intro",room:"war",found:{},pick:null,sort:{},tries:0,riceShown:false,res:null};S.prev=snap();S.acts=[["Start",snap()]]}
+function go(id){
+ const from=N[S.node].room,to=N[id].room;S.node=id;S.pick=null;S.res=null;
+ if(from!==to){S.r-=1;let w="";
+  S.prev=snap();S.cust=Math.max(0,S.cust+Math.round((S.t-50)*1000));S.acts.push([ACT[from],snap()]);
+  if(Math.abs(S.t-S.v)>30){const lo=S.t<S.v?"t":"v";S[lo]=cl(S[lo]-8);w=lo==="t"?"The rope wobbles: trust and value drifted too far apart, and a fresh wave of complaints costs 8 trust.":"The rope wobbles: trust and value drifted too far apart, and a cash crunch costs 8 value."}
+  S.wobble=w}else S.wobble="";
+ S.room=to;if(dead())return end(true);paint(true);
+}
+function dead(){return S.t<=0||S.v<=0||S.r<=0}
+function paint(scroll){drawRoom(S.room);hud();render();if(scroll)$("room").scrollIntoView({behavior:"smooth",block:"start"})}
+function deeper(ch){return `<div class="deeper"><span>Go deeper: <b>Masterclass ${ch}, ${CH[ch-1]}</b>${SUBS[ch-1]?`: ${SUBS[ch-1]}`:""}</span><a href="${LINKS[ch-1]}" target="_blank" rel="noopener">Book this masterclass</a></div>`}
+function render(){
+ const n=N[S.node],W=S.wobble?`<div class="alert">${S.wobble}</div>`:"";
+ const says=n.says?val(n.says).map(([k,l])=>say(k,l)).join(""):"";
+ if(n.type==="intro"){
+  $("headline").textContent="Corella Bank has 90 days.";
+  app.innerHTML=`<div class="card story"><p class="kicker">Monday, 6:12am · Sydney</p><h2>Your phone buzzes. The headline reads: “Bank let scammers take my life savings.”</h2>
+  <p>Margaret Wallace, 71, a retired teacher from Newcastle, lost $86,000 in 40 minutes to a caller pretending to be from Corella's fraud team. The voice sounded exactly like a real Corella agent. Corella's app sent every dollar instantly, exactly as it was designed to.</p>
+  <p>By 9am the story has two million views. You started as Corella's Head of Product three days ago. Today you walk into the war room.</p>
+  <p><b>Your mission:</b> get Corella through 90 days without losing its customers, its investors or its banking licence. Fourteen decisions and puzzles. Every choice changes the story.</p>
+  <div class="ctas"><button class="primary" id="b">Open the case file</button><a class="btn ghost" href="#series">See the masterclasses</a><a class="btn ghost" href="#book">About the book</a></div></div>`;
+  $("b").onclick=()=>{S.node="file";paint(true)};return}
+ if(n.type==="file"){
+  app.innerHTML=`<div class="card"><p class="kicker">Case file · Corella Bank (fictional)</p><h2>The company, the people, the market</h2>
+  <div class="file">
+   <div class="tile"><h3>Corella Bank</h3><ul><li>Australian digital bank, founded 2018, full banking licence since 2021</li><li>Sydney headquarters, 420 staff</li><li>1.2 million customers, $160 million revenue</li><li>Loss-making: burns $8 million a month, 14 months of cash left</li><li>Products: everyday accounts, instant payments, savings, small business accounts, personal loans</li></ul></div>
+   <div class="tile"><h3>Customers</h3><ul><li><b>Dev, 29</b>, freelance designer: paid through Corella, loves instant payments</li><li><b>Luca, 44</b>, owns a Marrickville café: runs his business account on Corella</li><li><b>Margaret, 71</b>, retired teacher: joined through her grandson's referral</li><li>60% of customers are under 35; the over-60s are the fastest growing group</li></ul></div>
+   <div class="tile"><h3>Competitors</h3><ul><li><b>The Big Four banks</b>: trusted, huge and slow, now launching “Scam Shield”</li><li><b>Nimbus</b>: a slick, well-funded rival digital bank</li><li><b>Big tech wallets</b>: own the tap-to-pay moment</li><li><b>Buy now, pay later players</b>: moving into everyday banking</li></ul></div>
+   <div class="tile"><h3>The crisis</h3><ul><li>Scam reports up 400% this quarter</li><li>Regulator: a credible plan in 90 days</li><li>Investors: a path to profit in 12 months, or no Series E</li><li>App rating down from 4.7 to 2.1 stars</li></ul></div>
+  </div>
+  <h3>Who's who</h3><div class="cast">${Object.keys(P).filter(k=>k!=="reg").map(k=>{const p=P[k];return `<div class="who"><span class="av" style="background:${p[1]}">${p[0]}</span><div><b>${p[2]}</b>${p[3]}. ${p[4]}</div></div>`}).join("")}</div>
+  <p class="note">Corella Bank, its people and every figure in this story are fictional.</p>
+  <button class="go" id="b">Enter the war room</button></div>`;
+  $("b").onclick=()=>{S.node="inv";paint(true)};return}
+ if(n.type==="inv"){
+  const ks=Object.keys(n.clues),got=ks.filter(k=>S.found[k]);
+  app.innerHTML=`<div class="card"><p class="kicker">Act 1 · The war room · 9:05am</p><h2>Search the room. Tap the glowing objects to find all five clues.</h2>
+  ${say("sam","Everything you need is in this room. You just have to look.")}
+  <div class="hotlist">${ks.map(k=>`<button data-h="${k}" class="${S.found[k]?"done":""}">${n.clues[k][0]}</button>`).join("")}</div>
+  <ul class="clues">${got.map(k=>`<li><b>${n.clues[k][0]}</b>${n.clues[k][1]}</li>`).join("")}</ul>
+  <p>${got.length} of ${ks.length} clues found.</p>
+  ${got.length===ks.length?`<button class="go" id="b">Sam is calling you in</button>`:""}</div>`;
+  app.querySelectorAll("[data-h]").forEach(b=>b.onclick=()=>examine(b.dataset.h));
+  if($("b"))$("b").onclick=()=>go(n.next);return}
+ if(n.type==="story"){
+  app.innerHTML=`<div class="card story"><p class="kicker">${n.kicker}</p>${W}<h2>${val(n.title)}</h2><p>${val(n.body)}</p>${says}<button class="go" id="b">Continue</button></div>`;
+  $("b").onclick=()=>go(n.next);return}
+ if(n.type==="pestel"){
+  const done=!!S.res;
+  app.innerHTML=`<div class="card"><p class="kicker">${n.kicker} · Decision ${SCORED.indexOf(S.node)+1} of ${SCORED.length}</p>${W}<h2>${n.q}</h2>${says}
+  <div class="sort">${PESTEL.map(([txt,ans],i)=>`<div class="sig"><p>${txt}</p><div class="letters">${LET.map(([l,name])=>{const on=S.sort[i]===l;let cls="";if(done){if(l===ans)cls="right";else if(on)cls="wrong"}return `<button data-i="${i}" data-l="${l}" aria-pressed="${on}" class="${cls}" aria-label="${name}" ${done?"disabled":""}>${l==="Ec"?"E":l==="En"?"En":l}</button>`}).join("")}</div></div>`).join("")}</div>
+  <p class="note">P Political · E Economic · S Social · T Technological · En Environmental · L Legal</p>
+  ${done?"":`<button class="go" id="b" ${Object.keys(S.sort).length<6?"disabled":""}>Lock in my answers</button>`}<div id="res"></div></div>`;
+  app.querySelectorAll(".letters button").forEach(b=>b.onclick=()=>{S.sort[b.dataset.i]=b.dataset.l;render()});
+  if($("b"))$("b").onclick=()=>{const sc=PESTEL.filter(([_,a],i)=>S.sort[i]===a).length;
+   score(n,{q:sc>=5?"best":sc>=3?"ok":"poor",e:sc>=5?{t:3,v:4,r:0}:sc>=3?{t:0,v:1,r:0}:{t:-2,v:-3,r:0},t:`PESTEL sort: ${sc} of 6 correct`,o:sc>=5?`${sc} of 6. Helen raises an eyebrow, impressed. You walk into the strategy meeting knowing the regulator, the economy and AI scams are the forces that matter most.`:`${sc} of 6. Helen corrects you gently. The regulator's letter is legal, AI voice cloning is technological, and investor sustainability questions are environmental.`})};
+  if(done)showRes(n);return}
+ if(n.type==="lock"){
+  const done=!!S.res;
+  app.innerHTML=`<div class="card"><p class="kicker">${n.kicker} · Decision ${SCORED.indexOf(S.node)+1} of ${SCORED.length}</p>${W}<h2>${n.q}</h2>
+  ${say("marcus","Contribution is what a customer brings in, minus what it costs to serve and protect them. Acquisition is a separate question.")}
+  <div class="scroll"><table><tr><th>Per customer, per year</th><th>Amount</th></tr><tr><td>Revenue (interest margin, interchange, fees)</td><td>$134</td></tr><tr><td>Cost to serve (care, platform, payments)</td><td>$52</td></tr><tr><td>Scam reimbursements</td><td>$19</td></tr><tr><td>Marketing cost to acquire a new customer</td><td>$85</td></tr></table></div>
+  ${done?"":`<div class="lock"><input id="code" inputmode="numeric" aria-label="Contribution in dollars" placeholder="$"><button class="go" id="b" style="margin-top:0">Unlock</button></div><p id="hint" class="note">${S.tries?`Not quite. ${3-S.tries} tr${3-S.tries===1?"y":"ies"} left.`:"Three tries."}</p>`}<div id="res"></div></div>`;
+  if($("b")){const tryIt=()=>{const v=parseInt(($("code").value||"").replace(/[^0-9-]/g,""),10);
+   if(v===63)return score(n,{q:S.tries===0?"best":"ok",e:S.tries===0?{t:0,v:6,r:0}:{t:0,v:3,r:0},t:"Contribution of $63",o:"$134 minus $52 minus $19 is $63. The pack opens. Marcus almost smiles. Acquisition cost is a payback question, not part of contribution."});
+   S.tries++;if(S.tries>=3)return score(n,{q:"poor",e:{t:0,v:-4,r:0},t:"Board pack unopened",o:"Marcus opens it for you: $134 minus $52 minus $19 is $63. Acquisition cost belongs to payback, not contribution. The board notices."});render()};
+   $("b").onclick=tryIt;$("code").addEventListener("keydown",e=>{if(e.key==="Enter")tryIt()})}
+  if(done)showRes(n);return}
+ if(n.type==="end")return end(false);
+ /* choice and rice */
+ const tbl=n.type==="rice"?`<div class="scroll"><table><tr><th>Backlog item</th><th>Reach</th><th>Impact</th><th>Confidence</th><th>Effort</th>${S.riceShown?"<th>RICE</th><th>Strategy</th>":""}</tr>${RICE.map(r=>`<tr><td>${r[0]}</td><td>${r[1].toLocaleString("en-AU")}</td><td>${r[2]}</td><td>${r[3]}</td><td>${r[4]}</td>${S.riceShown?`<td>${r[5].toLocaleString("en-AU")}</td><td>${r[6]}</td>`:""}</tr>`).join("")}</table></div>${S.riceShown?"":`<button class="go" id="calc">Run the numbers</button>`}`:"";
+ app.innerHTML=`<div class="card"><p class="kicker">${n.kicker} · Decision ${SCORED.indexOf(S.node)+1} of ${SCORED.length}</p>${W}<h2>${val(n.q)}</h2>${says}${tbl}
+ <div class="opts">${n.opts.map((o,k)=>`<button class="opt${S.pick===k?" pick":""}" data-k="${k}" ${S.pick!==null?"disabled":""}>${o.t}</button>`).join("")}</div><div id="res"></div></div>`;
+ if($("calc"))$("calc").onclick=()=>{S.riceShown=true;render()};
+ app.querySelectorAll(".opt").forEach(b=>b.onclick=()=>{S.pick=+b.dataset.k;const o=n.opts[S.pick];score(n,{q:o.q,e:val(o.e),t:o.t,o:val(o.o),f:o.f,mi:S.pick})});
+ if(S.res)showRes(n);
+}
+function examine(id){if(S.node!=="inv")return;S.found[id]=true;drawRoom("war");render()}
+function score(n,r){
+ S.prev=snap();
+ if(M[S.node]&&r.mi!==undefined){const m=val(M[S.node][r.mi]);S.cust=Math.max(0,S.cust+m[0]*1000);S.rx+=m[1];S.cost+=m[2]}
+ S.t=cl(S.t+r.e.t);S.v=cl(S.v+r.e.v);S.r+=r.e.r;if(r.q==="best")S.keys++;if(r.f)S.f[r.f]=true;
+ const best=n.opts?n.opts.find(o=>o.q==="best").t:null;
+ S.log.push({ch:n.ch,q:val(n.q),t:r.t,q2:r.q,best});S.res=r;hud();render();
+}
+function showRes(n){
+ const r=S.res,sg=v=>(v>0?"+":"")+v,best=n.opts?n.opts.find(o=>o.q==="best").t:null,over=dead();
+ $("res").innerHTML=`<div class="result ${r.q}"><h3>${{best:"Key earned",ok:"Partly there",poor:"The rope wobbles"}[r.q]}</h3><p>${r.o}</p>
+ ${(()=>{const a=S.prev,b=snap(),d=(x,y)=>{const v=y-x;return (v>=0?"+":"-")+"$"+Math.abs(v).toFixed(1)+"m"};return `<div class="metrics"><span>Revenue ${d(a.rev,b.rev)}</span><span>Costs ${d(a.cost,b.cost)}</span><span>Profit ${d(a.pro,b.pro)}</span><span>Customers ${(b.cust-a.cust>=0?"+":"-")+Math.abs((b.cust-a.cust)/1000).toFixed(0)}k</span></div>`})()}<div class="delta"><span style="color:var(--cust)">Trust ${sg(r.e.t)}</span><span style="color:var(--biz)">Value ${sg(r.e.v)}</span><span>Runway ${sg(r.e.r)}</span></div>
+ <p>${n.lesson}${r.q!=="best"&&best?` A strong product team would choose: <em>${best}</em>`:""}</p>${deeper(n.ch)}</div>
+ <button class="go" id="next">${over?"See what happened":n.next==="end"?"Leave the building":"Continue"}</button>`;
+ $("next").onclick=()=>over?end(true):go(n.next);
+}
+function end(fell){
+ if(!S.ended){S.acts.push([fell?"Final":ACT.stage,snap()]);S.ended=true}S.node="end";S.room="stage";drawRoom("stage");hud();
+ const st=S.acts[0][1],fi=snap();
+ const win=!fell&&S.t>=40&&S.v>=40&&S.r>0&&S.keys>=9;
+ const title=!win?"Feature Factory":S.keys>=13?"Empowered Product Team":S.keys>=11?"Outcome-Focused Team":"Getting There";
+ const why=fell?(S.r<=0?"Corella ran out of cash before the 90 days were up.":S.t<=0?"Customers lost all trust and left in their thousands.":"The business value collapsed and the investors walked."):win?"Corella makes it through the 90 days.":S.keys<9?"You reached the exit without enough keys.":"You made it to day 90, but trust or value finished below 40.";
+ const epi=[
+  F("apology")?"Margaret got her money back. She now runs scam-awareness mornings at her bowls club, with Corella's care team.":"Margaret moved her pension to a Big Four bank. People still ask her about it at the shops.",
+  F("pause")&&!F("blunt")?"Dev's rent goes through in seconds. Luca's café account stayed, and he tells every supplier about Corella Plus.":"Luca moved his café to Nimbus. Dev is thinking about it.",
+  F("priyaCold")?"Sam respects your results, but the trust between you will take time to rebuild.":"Sam now opens every board meeting with the scam-loss chart.",
+  S.v>=60?"Marcus closes the Series E. The term sheet mentions “product discipline”.":"The Series E slips by six months. Marcus is on the phone to investors every day.",
+  F("conditions")?"Conditions on Corella's licence stay for a year.":F("open")?"The regulator lists Corella as an example of a credible scam response.":"The regulator keeps Corella on monthly check-ins.",
+  F("pom")?"Six months later, the teams own outcomes, and scam losses are reported in every all-staff meeting.":"Six months later, the old habits creep back. Jax has a new campaign."];
+ const weak=[...new Set(S.log.filter(l=>l.q2!=="best").map(l=>l.ch))].sort((a,b)=>a-b);
+ const recs=weak.length?weak:[8,9,10];
+ app.innerHTML=`<div class="card"><p class="kicker">Day 90 · The verdict</p><h2>${win?"You got Corella out of the spiral":"Corella fell off the tightrope"}</h2>
+ <p>${why} Trust ${S.t}, value ${S.v}, runway ${Math.max(0,S.r)} months, ${S.keys} of ${SCORED.length} keys.</p>
+ <div class="pills"><span class="pill">Your team title: ${title}</span></div>
+ <h3>Corella's numbers, act by act</h3><p>${fi.pro>=st.pro?`The annual loss moved from ${fm(st.pro)} to ${fm(fi.pro)}, with ${fc(fi.cust)} customers.`:`The annual loss deepened from ${fm(st.pro)} to ${fm(fi.pro)}, with ${fc(fi.cust)} customers.`}</p><div class="scroll">${actTable().replace("<tr><td>Now","<tr style=\"display:none\"><td>Now")}</div>
+ <h3>What happened next</h3><ul class="epi">${epi.map(e=>`<li>${e}</li>`).join("")}</ul>
+ <h3>${weak.length?"Your personal masterclass plan":"Every strong call. Ready for the leadership table?"}</h3>
+ <p>${weak.length?"These are the chapters behind the decisions that tipped your rope. Each one is a live masterclass.":"The Leadership masterclasses take you further into keeping score, pricing and scaling value."}</p>
+ <div class="plan">${recs.map(c=>`<div class="rec"><span class="num">${c}</span><div><a href="${LINKS[c-1]}" target="_blank" rel="noopener"><b>${CH[c-1]}</b></a><br><span style="color:var(--soft);font-size:15px">${c<=7?"Foundations":"Leadership"} masterclass${SUBS[c-1]?`: ${SUBS[c-1]}`:""}</span></div></div>`).join("")}</div>
+ <div class="ctas">${recs.length===1?`<a class="btn" href="${LINKS[recs[0]-1]}" target="_blank" rel="noopener" style="background:var(--indigo);color:#fff">Book this masterclass</a>`:`<a class="btn" href="#series" style="background:var(--indigo);color:#fff">Book your masterclasses</a>`}<a class="btn ghost" href="${INVOICE}">Book all 10 by invoice</a><button class="ghost" id="copy">Copy my result</button><button class="ghost" id="again">Play again</button></div>
+ <p class="note" id="copied"></p>
+ <div class="bookcta">Want the thinking behind every decision? <a href="${BOOK}" target="_blank" rel="noopener"><b>Read about the book</b></a> and <a href="${WAITLIST}" target="_blank" rel="noopener"><b>join the waitlist</b></a>.</div>
+ <details><summary>Review your decisions</summary><ol>${S.log.map(l=>`<li><b>${l.q}</b><br>${l.t}${l.q2!=="best"&&l.best?`<br><span style="color:var(--soft)">Stronger: ${l.best}</span>`:""}</li>`).join("")}</ol></details>
+ <p class="note">Corella Bank, its people and every figure in this story are fictional.</p></div>`;
+ $("again").onclick=()=>{reset();paint(true)};
+ $("copy").onclick=()=>{const t=`I played Corella Bank: 90 Days, a product management escape room. Result: ${title}, ${S.keys}/${SCORED.length} keys. Can your product team do better? ${location.href.split('#')[0]}`;
+  navigator.clipboard.writeText(t).then(()=>$("copied").textContent="Copied. Paste it into a post or your team chat.").catch(()=>$("copied").textContent=t)};
+ $("room").scrollIntoView({behavior:"smooth"});
+}
+$("found").innerHTML=CH.slice(0,7).map((c,i)=>`<li><a href="${LINKS[i]}" target="_blank" rel="noopener">${c}</a>${SUBS[i]?`<br><span class="sub">${SUBS[i]}</span>`:""}</li>`).join("");
+$("lead").innerHTML=CH.slice(7).map((c,i)=>`<li><a href="${LINKS[i+7]}" target="_blank" rel="noopener">${c}</a>${SUBS[i+7]?`<br><span class="sub">${SUBS[i+7]}</span>`:""}</li>`).join("");
+$("inv").href=INVOICE;
+const days=Math.ceil((new Date("2026-12-31T23:59:59+11:00")-Date.now())/864e5);
+if(days>0)$("ebTitle").textContent=`Early bird: ${days} day${days===1?"":"s"} left`;else{$("ebTitle").textContent="Book your place";$("ebText").textContent="Choose single masterclasses or the full Foundations and Leadership series."}
+reset();paint(false);
+}
+</script>
+</body>
+</html>

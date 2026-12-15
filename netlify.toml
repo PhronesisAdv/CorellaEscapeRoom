@@ -1,0 +1,9 @@
+[build]
+  publish = "."
+
+[[headers]]
+  for = "/*"
+  [headers.values]
+    # Allows the game to be embedded on phronesisadvisory.com, and nowhere else
+    Content-Security-Policy = "frame-ancestors 'self' https://phronesisadvisory.com https://www.phronesisadvisory.com"
+    Referrer-Policy = "strict-origin-when-cross-origin"
