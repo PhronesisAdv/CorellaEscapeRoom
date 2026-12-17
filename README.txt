@@ -1,15 +1,26 @@
-Corella Bank: 90 Days - deploy on Netlify
+Corella Bank: 90 Days - files
 
-1. Before deploying, open index.html in a text editor and find the block marked
-   "EDIT HERE". Replace each LUMA in the LINKS list with that masterclass's own
-   Luma link, in chapter order (1 The Product Foundation ... 10 Product Operating Model).
-2. Go to https://app.netlify.com/drop and drag this whole folder onto the page.
-   Netlify publishes it straight away and gives you a link.
-3. In Site configuration > Change site name, pick a name, for example
-   corella-escape-room (the site becomes corella-escape-room.netlify.app).
-4. To update later: open the site in Netlify, go to Deploys, and drag the
-   updated folder onto the deploy area.
-5. Optional: add your own domain under Domain management.
+index.html                     The game
+stats.html                     Your private stats page (game.phronesisadvisory.com/stats.html)
+netlify/functions/track.mjs    Saves anonymous plays and clicks
+netlify/functions/stats.mjs    Sends totals to the stats page (needs your STATS_KEY)
+package.json                   Tells Netlify to install its storage library
+netlify.toml                   Netlify settings
 
-Links already set: book landing page (The Product Venn) and book waitlist (Google Form).
-They are near the top of the script as BOOK and WAITLIST if they ever change.
+ONE-OFF SETUP FOR TRACKING
+1. In Netlify: Site configuration > Environment variables > Add a variable.
+   Key: STATS_KEY   Value: a long private passphrase only you know.
+2. Upload all of these files and the "netlify" folder to GitHub (Add file > Upload files),
+   keeping the folder structure, then Commit changes.
+3. Open game.phronesisadvisory.com/stats.html, enter your passphrase, click Show stats.
+
+UPDATING THE GAME LATER
+Upload just index.html to GitHub and commit. Netlify redeploys in about a minute.
+
+TRACKING SOURCES
+Add ?utm_source=luma (or linkedin, substack, website) to the game link you share,
+for example https://game.phronesisadvisory.com/?utm_source=luma
+
+What is collected: anonymous visits, how far each player gets, which answer type they
+chose (strong, partly, weak), the ending, and clicks on masterclass, invoice, waitlist
+and book links. No cookies, no names, no emails, no IP addresses are stored.

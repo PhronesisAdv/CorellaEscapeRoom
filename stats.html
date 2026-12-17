@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en-AU">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Escape room stats</title>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif:wght@700&family=Figtree:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE: a calm private report for Irene
+   IDEA: a one-page scorecard of the escape room: who came, how far they got, what they clicked
+   PICTURE: a drop-off funnel by act, drawn as bars
+   COLOUR and TYPE: Phronesis navy, lilac and gold; Noto Serif headings, Figtree body
+   LAYOUT: key figures, funnel, clicks, hardest decisions, sources, daily plays */
+:root{--bg:#e9e6f2;--ink:#271c4c;--navy:#221845;--indigo:#4a3d9e;--gold:#dec66e;--line:#d9d3ec;--soft:#5c5672}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Figtree,system-ui,sans-serif}
+.top{background:var(--navy);color:#fff;padding:24px max(5vw,16px)}
+.wrap{max-width:1000px;margin:0 auto}
+h1{font:700 clamp(26px,4vw,38px)/1.1 "Noto Serif",Georgia,serif;margin:0}
+h2{font:700 20px/1.2 "Noto Serif",Georgia,serif;margin:0 0 10px}
+.top p{color:#cfc8ea;margin:6px 0 0}
+main{padding:20px max(5vw,16px) 40px}
+.card{background:#fff;border:1px solid var(--line);border-radius:16px;padding:18px 20px;margin-bottom:16px}
+.kpis{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px}
+.kpi{background:#fff;border:1px solid var(--line);border-radius:14px;padding:12px 14px;font-size:13px;color:var(--soft)}
+.kpi b{display:block;font:700 28px/1.1 "Noto Serif",Georgia,serif;color:var(--ink);margin-top:2px}
+.row{display:grid;grid-template-columns:150px minmax(0,1fr) 90px;gap:10px;align-items:center;margin:7px 0;font-size:14px}
+.bar{height:14px;background:#efecf8;border-radius:8px;overflow:hidden}.bar i{display:block;height:100%;background:var(--indigo)}
+.row span:last-child{text-align:right;font-variant-numeric:tabular-nums}
+table{border-collapse:collapse;width:100%;font-size:14px}
+th,td{border-bottom:1px solid var(--line);padding:7px 6px;text-align:right;font-variant-numeric:tabular-nums}
+th:first-child,td:first-child{text-align:left}
+.scroll{overflow-x:auto}
+.grid2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+form{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-top:14px}
+input,select{font:inherit;font-size:16px;padding:10px 12px;border-radius:10px;border:1px solid #6d62a8;min-height:44px}
+button{font:inherit;font-weight:700;background:var(--gold);color:var(--ink);border:0;border-radius:999px;padding:10px 22px;min-height:44px;cursor:pointer}
+.note{font-size:13px;color:var(--soft)}
+.err{color:#b3261e;font-weight:600}
+@media(max-width:700px){.kpis{grid-template-columns:repeat(2,minmax(0,1fr))}.grid2{grid-template-columns:1fr}.row{grid-template-columns:110px minmax(0,1fr) 70px}}
+</style>
+</head>
+<body>
+<header class="top"><div class="wrap">
+ <h1>Escape room stats</h1>
+ <p>Corella Bank: 90 Days · anonymous plays and clicks from game.phronesisadvisory.com</p>
+ <form id="f"><input id="k" type="password" placeholder="Stats key" aria-label="Stats key" autocomplete="current-password"><select id="d" aria-label="Period"><option value="7">Last 7 days</option><option value="30" selected>Last 30 days</option><option value="90">Last 90 days</option><option value="365">Last 12 months</option></select><button>Show stats</button></form>
+</div></header>
+<main><div class="wrap" id="out"><p class="note">Enter the stats key you set in Netlify.</p></div></main>
+<script>
+{
+const NODE={d1:"1. Public response",pestel:"2. PESTEL sort",d3:"3. CEO's Scam Shield demand",d4:"4. Customer interviews",forces:"5. Forces of Progress",d5:"6. Root cause",delight:"7. Delight Grid",d6:"8. Experiment",gist:"9. Confidence Meter",d7:"10. Next GIST Step",d8:"11. AI vendor offer",d9:"12. Responding to Nimbus",lock:"13. Board pack code",d10:"14. Profit lever",d11:"15. Pricing Corella Plus",d12:"16. Regulator hearing",d13:"17. Town hall"};
+const ACTS=[["war","Act 1 War room"],["care","Act 2 Care centre"],["studio","Act 3 Design studio"],["eng","Act 4 Engineering bay"],["board","Act 5 Boardroom"],["stage","Act 6 The stage"]];
+const MC=["The Product Foundation","Understanding Context","Product Vision and Strategy","Product Discovery","Product Design and Experiment","Prioritisation and Roadmaps","Product Teams","Product Financials","Pricing and Monetisation","Product Operating Model"];
+const CLICK={mcAll:"All masterclasses list",invoice:"Book all 10 by invoice",waitlist:"Book waitlist",book:"Read about the book",seeSeries:"See the masterclasses",aboutBook:"About the book",copy:"Copy my result",again:"Play again"};
+const WHERE={list:"series list",deeper:"after a decision",results:"results screen",book:"book section",page:"page"};
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const $=id=>document.getElementById(id),out=$("out");
+const pct=(a,b)=>b?Math.round(a/b*100):0;
+try{$("k").value=sessionStorage.getItem("statsKey")||""}catch(e){}
+const label=c=>{const [t,w]=c.split("@");const name=/^mc\d+$/.test(t)?`Masterclass ${t.slice(2)}: ${MC[+t.slice(2)-1]||""}`:(CLICK[t]||t);return [name,WHERE[w]||w||""]};
+function show(s){
+ const start=s.started||0;
+ const funnel=[["Opened the page",s.visits],["Started the game",start],...ACTS.map(([k,n])=>[n,s.reached[k]||0]),["Finished",s.finished],["Escaped",s.won]];
+ const top=Math.max(1,s.visits);
+ const clicks=Object.entries(s.clicks).sort((a,b)=>b[1]-a[1]);
+ const mcTotal=clicks.filter(([c])=>c.startsWith("mc")).reduce((a,[,v])=>a+v,0);
+ const ans=Object.keys(NODE).map(n=>[n,s.answers[n]||{best:0,ok:0,poor:0}]).map(([n,a])=>{const t=a.best+a.ok+a.poor;return [n,a,t]});
+ out.innerHTML=`
+ <div class="kpis">
+  <div class="kpi">Visits<b>${s.visits}</b></div>
+  <div class="kpi">Started<b>${start}</b>${pct(start,s.visits)}% of visits</div>
+  <div class="kpi">Finished<b>${s.finished}</b>${pct(s.finished,start)}% of starters</div>
+  <div class="kpi">Escaped<b>${s.won}</b>average ${s.avgKeys} keys</div>
+  <div class="kpi">Masterclass clicks<b>${mcTotal}</b>across all 10 links</div>
+ </div>
+ <div class="card" style="margin-top:16px"><h2>How far players get</h2>
+  ${funnel.map(([n,v])=>`<div class="row"><span>${esc(n)}</span><div class="bar"><i style="width:${pct(v,top)}%"></i></div><span>${v} · ${pct(v,top)}%</span></div>`).join("")}
+  <p class="note">Each bar is a share of all visits. The biggest drop between two bars shows where people stop playing.</p></div>
+ <div class="grid2">
+  <div class="card"><h2>Clicks</h2>${clicks.length?`<div class="scroll"><table><tr><th>Link</th><th>Where</th><th>Players</th></tr>${clicks.map(([c,v])=>{const [n,w]=label(c);return `<tr><td>${esc(n)}</td><td>${esc(w)}</td><td>${v}</td></tr>`}).join("")}</table></div>`:`<p class="note">No clicks yet.</p>`}</div>
+  <div class="card"><h2>Where players came from</h2><div class="scroll"><table><tr><th>Source</th><th>Visits</th></tr>${Object.entries(s.sources).sort((a,b)=>b[1]-a[1]).map(([k,v])=>`<tr><td>${esc(k)}</td><td>${v}</td></tr>`).join("")}</table></div>
+  <p class="note">Add ?utm_source=luma (or linkedin, substack, website) to the links you share to see which brings the most players.</p></div>
+ </div>
+ <div class="card"><h2>Which decisions players find hardest</h2><div class="scroll"><table><tr><th>Decision</th><th>Answered</th><th>Strong</th><th>Partly</th><th>Weak</th></tr>
+  ${ans.map(([n,a,t])=>`<tr><td>${esc(NODE[n])}</td><td>${t}</td><td>${pct(a.best,t)}%</td><td>${pct(a.ok,t)}%</td><td>${pct(a.poor,t)}%</td></tr>`).join("")}</table></div>
+  <p class="note">A low strong-answer rate shows which masterclass topic players need most.</p></div>
+ <div class="grid2">
+  <div class="card"><h2>Team titles</h2><div class="scroll"><table><tr><th>Title</th><th>Players</th></tr>${Object.entries(s.titles).sort((a,b)=>b[1]-a[1]).map(([k,v])=>`<tr><td>${esc(k)}</td><td>${v}</td></tr>`).join("")||"<tr><td>None yet</td><td></td></tr>"}</table></div></div>
+  <div class="card"><h2>Visits by day</h2><div class="scroll"><table><tr><th>Day</th><th>Visits</th></tr>${Object.entries(s.byDay).sort((a,b)=>b[0].localeCompare(a[0])).map(([k,v])=>`<tr><td>${esc(k)}</td><td>${v}</td></tr>`).join("")}</table></div></div>
+ </div>
+ <p class="note">Since ${esc(s.since)}. Bookings happen on Luma, so this page shows clicks to each masterclass, not completed bookings.</p>`;
+}
+$("f").addEventListener("submit",async e=>{e.preventDefault();const key=$("k").value.trim();if(!key)return;
+ try{sessionStorage.setItem("statsKey",key)}catch(e){}
+ out.innerHTML=`<p class="note">Loading…</p>`;
+ try{const r=await fetch(`/api/stats?days=${encodeURIComponent($("d").value)}`,{headers:{"x-stats-key":key}});
+  if(r.status===401){out.innerHTML=`<p class="err">That key doesn't match the STATS_KEY set in Netlify.</p>`;return}
+  if(!r.ok)throw new Error(r.status);show(await r.json())}
+ catch(err){out.innerHTML=`<p class="err">Couldn't load the stats (${esc(err.message)}). Check the site has deployed with its functions.</p>`}});
+}
+</script>
+</body>
+</html>

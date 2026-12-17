@@ -162,6 +162,7 @@ th:first-child,td:first-child{text-align:left;white-space:normal}
    <p id="ebText">Book all 7 Foundations masterclasses and pay for 6. Book all 10 and get one Foundations and one Leadership masterclass free. Valid for bookings made by 31 December 2026.</p>
    <div class="ctas"><a class="btn primary" href="https://luma.com/productcircle?tag=product+value+masterclass" target="_blank" rel="noopener">View all Product Value Masterclasses</a><a class="btn ghost" id="inv" href="mailto:irene@phronesisadvisory.com">Book all 10 by invoice</a></div>
    <p style="font-size:14px;margin:12px 0 0">Booking for a team or want to pay by invoice? Email <b>irene@phronesisadvisory.com</b> and ask for an invoice for all 10 masterclasses.</p></div>
+  <p class="note">This page counts anonymous plays and clicks to improve the game: no cookies and no personal details.</p>
   <p class="note">Taught by Irene Liakos, founder of Phronesis Advisory: 25+ years in product across Telstra, Optus, Citi, Virgin Mobile and startups, and trainer through AGSM @ UNSW, General Assembly and ICAgile.</p>
  </section>
  <section id="book" class="card bookcard">
@@ -180,6 +181,14 @@ const LUMA="https://luma.com/productcircle?tag=product+value+masterclass";
 const EMAIL="irene@phronesisadvisory.com";
 const BOOK="https://theproductvenn.substack.com/p/the-product-management-book-built";
 const WAITLIST="https://forms.gle/YAGvmRvhVbCdjaxd6";
+/* Anonymous play tracking: no cookies, no personal details. Sends to this site's own /api/track. */
+const T=(()=>{let sid="",day="";try{sid=sessionStorage.getItem("cbsid")||"";day=sessionStorage.getItem("cbday")||""}catch(e){}
+ if(!/^[a-z0-9]{8,32}$/.test(sid)){sid=(Math.random().toString(36).slice(2,10)+Date.now().toString(36)).replace(/[^a-z0-9]/g,"").slice(0,24);day=new Date().toISOString().slice(0,10);try{sessionStorage.setItem("cbsid",sid);sessionStorage.setItem("cbday",day)}catch(e){}}
+ let src="direct";try{const q=new URLSearchParams(location.search);src=(q.get("utm_source")||"").replace(/[^\w.-]/g,"").slice(0,30)||(document.referrer?new URL(document.referrer).hostname:"direct")}catch(e){}
+ const on=/^https?:$/.test(location.protocol)&&!/claude\.ai|claudeusercontent/.test(location.hostname);
+ let queue=Promise.resolve();
+ const send=(ev,data={})=>{if(!on)return;const body=JSON.stringify({sid,day,ev,data});queue=queue.then(()=>fetch("/api/track",{method:"POST",keepalive:true,headers:{"content-type":"text/plain"},body})).catch(()=>{})};
+ return {send,src};})();
 const LINKS=["https://luma.com/0o0qa463","https://luma.com/8eoh0hv5","https://luma.com/a5x5quzf","https://luma.com/6f7mj538","https://luma.com/h6hbbf61","https://luma.com/pppz5z6n","https://luma.com/rsx3kyvh","https://luma.com/uy4sajpz","https://luma.com/it7y6mgp","https://luma.com/b13nahev"];
 /* Luma subtitle for each masterclass; leave "" until known */
 const SUBS=["The Mindset Shift","Know Your Landscape","Set the Anchor","Finding the Right Problem","Experiment to Impact","Deciding What to Build and When","The Scaffolding","Speaking the Language of the C-Suite","Pricing Is the Value Exchange",""];
@@ -473,7 +482,7 @@ const val=(x)=>typeof x==="function"?x(S):x;
 /* ---------- ENGINE ---------- */
 function reset(){S={...S0,f:{},log:[],node:"intro",room:"war",found:{},pick:null,sort:{},tries:0,riceShown:false,res:null};S.prev=snap();S.acts=[["Start",snap()]]}
 function go(id){
- S.leftPrev=leftOf();const from=N[S.node].room,to=N[id].room;S.node=id;S.pick=null;S.res=null;S.sort={};
+ T.send("node",{node:id});S.leftPrev=leftOf();const from=N[S.node].room,to=N[id].room;S.node=id;S.pick=null;S.res=null;S.sort={};
  if(from!==to){S.r-=1;let w="";
   S.prev=snap();S.cust=Math.max(0,S.cust+Math.round((S.t-50)*1000));S.acts.push([ACT[from],snap()]);
   if(Math.abs(S.t-S.v)>30){const lo=S.t<S.v?"t":"v";S[lo]=cl(S[lo]-8);w=lo==="t"?"The rope wobbles: trust and value drifted too far apart, and a fresh wave of complaints costs 8 trust.":"The rope wobbles: trust and value drifted too far apart, and a cash crunch costs 8 value."}
@@ -493,7 +502,7 @@ function render(){
   <p>By 9am the story has two million views. You started as Corella's Head of Product three days ago. Today you walk into the war room.</p>
   <p><b>Your mission:</b> get Corella through 90 days without losing its customers, its investors or its banking licence. Seventeen decisions and puzzles. Every choice changes the story.</p>
   <div class="ctas"><button class="primary" id="b">Open the case file</button><a class="btn ghost" href="#series">See the masterclasses</a><a class="btn ghost" href="#book">About the book</a></div></div>`;
-  $("b").onclick=()=>{S.node="file";paint(true)};return}
+  $("b").onclick=()=>{T.send("start",{src:T.src});S.node="file";paint(true)};return}
  if(n.type==="file"){
   app.innerHTML=`<div class="card"><p class="kicker">Case file · Corella Bank (fictional)</p><h2>The company, the people, the market</h2>
   <div class="file">
@@ -509,7 +518,7 @@ function render(){
   <h3>Who's who</h3><div class="cast">${Object.keys(P).filter(k=>k!=="reg").map(k=>{const p=P[k];return `<div class="who"><span class="av" style="background:${p[1]}">${p[0]}</span><div><b>${p[2]}</b>${p[3]}. ${p[4]}</div></div>`}).join("")}</div>
   <p class="note">Corella Bank, its people and every figure in this story are fictional.</p>
   <button class="go" id="b">Enter the war room</button></div>`;
-  $("b").onclick=()=>{S.node="inv";paint(true)};return}
+  $("b").onclick=()=>{T.send("node",{node:"inv"});S.node="inv";paint(true)};return}
  if(n.type==="inv"){
   const ks=Object.keys(n.clues),got=ks.filter(k=>S.found[k]);
   app.innerHTML=`<div class="card"><p class="kicker">Act 1 · The war room · 9:05am</p><h2>Search the room. Tap the glowing objects to find all five clues.</h2>
@@ -554,6 +563,7 @@ function render(){
 }
 function examine(id){if(S.node!=="inv")return;S.found[id]=true;drawRoom("war");render()}
 function score(n,r){
+ T.send("answer",{node:S.node,q:r.q});
  S.prev=snap();
  if(M[S.node]&&r.mi!==undefined){const m=val(M[S.node][r.mi]);S.cust=Math.max(0,S.cust+m[0]*1000);S.rx+=m[1];S.cost+=m[2]}
  S.t=cl(S.t+r.e.t);S.v=cl(S.v+r.e.v);S.r+=r.e.r;if(r.q==="best")S.keys++;if(r.f)S.f[r.f]=true;
@@ -574,6 +584,7 @@ function end(fell){
  const st=S.acts[0][1],fi=snap();
  const win=!fell&&S.t>=40&&S.v>=40&&S.r>0&&S.keys>=NEED;
  const title=!win?"Feature Factory":S.keys>=16?"Empowered Product Team":S.keys>=13?"Outcome-Focused Team":"Getting There";
+ if(!S.sentEnd){S.sentEnd=true;T.send("end",{win,keys:S.keys,title,fellDay:S.fellDay||null})}
  const why=fell?(S.r<=0?"Corella ran out of cash before the 90 days were up.":S.t<=0?"Customers lost all trust and left in their thousands.":"The business value collapsed and the investors walked."):win?"Corella makes it through the 90 days.":S.keys<NEED?"You reached the exit without enough keys.":"You made it to day 90, but trust or value finished below 40.";
  const epi=[
   F("apology")?"Margaret got her money back. She now runs scam-awareness mornings at her bowls club, with Corella's care team.":"Margaret moved her pension to a Big Four bank. People still ask her about it at the shops.",
@@ -608,6 +619,14 @@ $("inv").href=INVOICE;
 const days=Math.ceil((new Date("2026-12-31T23:59:59+11:00")-Date.now())/864e5);
 if(days>0)$("ebTitle").textContent=`Early bird: ${days} day${days===1?"":"s"} left`;else{$("ebTitle").textContent="Book your place";$("ebText").textContent="Choose single masterclasses or the full Foundations and Leadership series."}
 reset();paint(false);
+T.send("open",{src:T.src});
+document.addEventListener("click",e=>{const el=e.target.closest("a,button");if(!el)return;
+ const where=el.closest("#series")?"list":el.closest(".deeper")?"deeper":el.closest(".plan,.rec,.bookcta")?"results":el.closest("#book")?"book":el.closest(".ctas")&&S.node==="end"?"results":"page";
+ let t="";const href=el.getAttribute("href")||"";
+ if(el.tagName==="A"){const i=LINKS.indexOf(href);
+  if(i>=0&&href!==LUMA)t="mc"+(i+1);else if(href===LUMA)t="mcAll";else if(href.startsWith("mailto:"))t="invoice";else if(href===WAITLIST)t="waitlist";else if(href===BOOK)t="book";else if(href==="#series")t="seeSeries";else if(href==="#book")t="aboutBook";else return}
+ else if(el.id==="copy")t="copy";else if(el.id==="again")t="again";else return;
+ T.send("click",{target:(t+"@"+where).slice(0,20)})},true);
 }
 </script>
 </body>

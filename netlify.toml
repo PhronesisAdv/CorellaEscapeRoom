@@ -1,9 +1,19 @@
 [build]
   publish = "."
 
+[functions]
+  directory = "netlify/functions"
+  node_bundler = "esbuild"
+
 [[headers]]
   for = "/*"
   [headers.values]
     # Allows the game to be embedded on phronesisadvisory.com, and nowhere else
     Content-Security-Policy = "frame-ancestors 'self' https://phronesisadvisory.com https://www.phronesisadvisory.com"
     Referrer-Policy = "strict-origin-when-cross-origin"
+
+[[headers]]
+  for = "/stats.html"
+  [headers.values]
+    X-Robots-Tag = "noindex, nofollow"
+    Cache-Control = "no-store"
