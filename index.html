@@ -30,6 +30,9 @@ h3{font-size:18px;font-weight:800}
 a{color:inherit}
 .top{background:var(--violet);color:#f3eefc;padding:18px max(5vw,16px) 0}
 .wrap{max-width:960px;margin:0 auto}
+.role{display:inline-block;margin:10px 0 0;padding:4px 12px;border-radius:999px;background:rgba(222,198,110,.16);border:1px solid var(--gold);color:var(--gold);font-size:13px;font-weight:800}
+.who.you{grid-column:1/-1;background:light-dark(#fbf8ec,#2a2440);border:1px solid var(--gold);border-radius:12px;padding:10px 12px}
+.who.you .av{font-size:11px}
 .brand{font-size:12px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:#b7ade0;margin:0 0 8px}
 .room{position:relative;margin:14px 0 0;border-radius:16px 16px 0 0;overflow:hidden;background:#0b1626;aspect-ratio:800/330}
 .room svg{position:absolute;inset:0;width:100%;height:100%;display:block}
@@ -147,6 +150,7 @@ th:first-child,td:first-child{text-align:left;white-space:normal}
 <header class="top"><div class="wrap">
  <p class="brand">Phronesis Advisory · Product Circle Chat · A virtual escape room</p>
  <h1 id="headline">Corella Bank has 90 days.</h1>
+ <p class="role">You are the Head of Product</p>
  <div class="room" id="room"></div>
   <div class="ticker" id="ticker"></div>
  <div class="hud" id="hud"></div>
@@ -154,7 +158,7 @@ th:first-child,td:first-child{text-align:left;white-space:normal}
 <main class="band"><div class="wrap">
  <div id="app"></div>
  <section id="series" class="card">
-  <p class="kicker">Live online · first cohort January 2027 · weekends, AU and NZ friendly</p>
+  <p class="kicker">Live online · first cohort starts soon · weekends, AU and NZ friendly</p>
   <h2>The Product Management Masterclass series</h2>
   <p>Ten live masterclasses, one for each chapter of Irene Liakos's book <em>Product Management: Creating, Capturing and Growing Value</em>. Every decision in Corella's story comes from one of them.</p>
   <div class="series"><div><h3>Foundations (7)</h3><ol id="found"></ol></div><div><h3>Leadership (3)</h3><ol id="lead" start="8"></ol></div></div>
@@ -339,10 +343,10 @@ const N={
  d1:{type:"choice",room:"war",ch:1,kicker:"Act 1 · The crisis · 9:40am",q:"Sam wants Corella's public response by 11am. What do you recommend?",
   says:[["priya","Whatever we say, we cannot look slow. Nimbus is already running ads."],["helen","Has anyone actually spoken to Margaret?"],["jax","Give me $2 million and I'll drown this story in a campaign."]],
   opts:[
-   {t:"Call Margaret today, reimburse her and apologise publicly. Commit to a fix within 30 days, and ask Kai to pull every scam case this quarter so the fix is built on evidence",e:{t:12,v:-4,r:0},q:"best",f:"apology",o:"Helen calls Margaret herself. Margaret's daughter posts: “They actually called.” The story turns. Marcus winces at the $86,000."},
-   {t:"Say nothing until Legal finishes its review",e:{t:-10,v:0,r:0},q:"poor",f:"silent",o:"Silence reads as guilt. The evening news reports that Corella “declined to comment”. The regulator notices."},
-   {t:"Post a reminder that customers must never share their details",e:{t:-16,v:-2,r:0},q:"poor",f:"blamed",o:"The post is shared 40,000 times under “Corella blames a 71-year-old”. Rosa's agents take abuse all day."},
-   {t:"Back Jax: a “We've Got Your Back” campaign with a $50 security bonus",e:{t:-6,v:-6,r:-1},q:"poor",f:"spin",o:"The ad airs right after Margaret's story. Sign-ups rise, and so do scam reports from brand new accounts."}],
+   {t:"Call Margaret, reimburse her and apologise publicly today, then commit to sharing a fix within 30 days",e:{t:12,v:-4,r:0},q:"best",f:"apology",o:"Helen calls Margaret herself. Margaret's daughter posts: “They actually called.” The story turns. Marcus winces at the $86,000."},
+   {t:"Hold the statement until Legal and the fraud team confirm the facts, so nothing said today has to be walked back",e:{t:-10,v:0,r:0},q:"poor",f:"silent",o:"Silence reads as guilt. The evening news reports that Corella “declined to comment”. The regulator notices."},
+   {t:"Publish clear safety guidance reminding customers that Corella never asks them to move money, so others don't fall for it",e:{t:-16,v:-2,r:0},q:"poor",f:"blamed",o:"Sensible advice, terrible timing. With no word about Margaret, it reads as blame. It is shared 40,000 times under “Corella blames a 71-year-old”, and Rosa's agents take abuse all day."},
+   {t:"Back Jax's “We've Got Your Back” campaign with a $50 security bonus to reassure customers and slow switching",e:{t:-6,v:-6,r:-1},q:"poor",f:"spin",o:"The ad airs right after Margaret's story. Sign-ups rise, and so do scam reports from brand new accounts."}],
   lesson:"Product thinking starts with value for the customer and the business together. For a bank, trust is the product, so protecting it is a product decision, not a PR task.",next:"pestel"},
  pestel:{type:"sort",items:()=>PESTEL,cats:[["P","Political","P"],["Ec","Economic","E"],["S","Social","S"],["T","Technological","T"],["En","Environmental","En"],["L","Legal","L"]],legend:"P Political · E Economic · S Social · T Technological · En Environmental · L Legal",grade:(sc,n)=>({q:sc>=5?"best":sc>=3?"ok":"poor",e:sc>=5?{t:3,v:4,r:0}:sc>=3?{t:0,v:1,r:0}:{t:-2,v:-3,r:0},t:`PESTEL sort: ${sc} of ${n} correct`,o:sc>=5?`${sc} of ${n}. Helen raises an eyebrow, impressed. You walk into the strategy meeting knowing the regulator, the economy and AI scams are the forces that matter most.`:`${sc} of ${n}. Helen corrects you gently. The regulator's letter is legal, AI voice cloning is technological, and investor sustainability questions are environmental.`}),room:"war",ch:2,kicker:"Act 1 · Read the room",q:"Helen drops six signals on the table. Sort each into its PESTEL force before the strategy meeting.",
   says:[["helen","If we don't understand the context around us, we'll solve the wrong problem very efficiently."]],
@@ -350,10 +354,10 @@ const N={
  d3:{type:"choice",room:"war",ch:3,kicker:"Act 1 · The CEO's demand · 2pm",q:"The Big Four have just launched “Scam Shield”. How do you respond to Sam?",
   says:[["priya","I want our own Scam Shield live in two weeks. Every week we wait, we bleed customers."],["marcus","And keep it cheap. We have 14 months of cash."]],
   opts:[
-   {t:"Agree: copy Scam Shield and ship it in two weeks",e:{t:-4,v:2,r:-1},q:"poor",f:"rushed",o:"The team works the weekend. Nobody yet knows what actually stops a scam."},
-   {t:"Propose a strategy: be the bank that stops scams at the moment of payment, with one measurable goal: halve scam losses in 90 days. Two-week discovery sprint, then a live test, with a Friday update to Sam",e:{t:6,v:5,r:-1},q:"best",f:"strategy",o:"Sam pauses. “Friday updates. Don't make me regret it.” The team now has a strategy that names the critical problem."},
-   {t:"Take it to the board over Sam's head",e:{t:0,v:-4,r:-1},q:"poor",f:"priyaCold",o:"The board asks why the Head of Product cannot align with the CEO. Sam is cool towards you for weeks."},
-   {t:"Refuse to build anything until the problem is fully understood",e:{t:2,v:-6,r:-1},q:"poor",f:"priyaCold",o:"Right instinct, wrong delivery. Sam hears “no” and stops listening."}],
+   {t:"Agree, and ship a version of Scam Shield in two weeks so Corella keeps pace with the Big Four while you study the problem",e:{t:-4,v:2,r:-1},q:"poor",f:"rushed",o:"The team works the weekend. Nobody yet knows what actually stops a scam."},
+   {t:"Agree a goal of halving scam losses in 90 days, and ask for two weeks to find what actually stops a scam before building",e:{t:6,v:5,r:-1},q:"best",f:"strategy",o:"Sam pauses. “Friday updates. Don't make me regret it.” The team now has a strategy that names the critical problem."},
+   {t:"Raise it with the board, since a rushed launch puts the banking licence at risk and the CEO shouldn't decide alone",e:{t:0,v:-4,r:-1},q:"poor",f:"priyaCold",o:"The board asks why the Head of Product cannot align with the CEO. Sam is cool towards you for weeks."},
+   {t:"Push back until discovery is finished, because building anything before you understand the scams wastes the team's time",e:{t:2,v:-6,r:-1},q:"poor",f:"priyaCold",o:"Right instinct, wrong delivery. Sam hears “no” and stops listening."}],
   lesson:"Strategy is a choice about where to focus, built on the critical problem in front of you. Copying a competitor's feature is not a strategy, and neither is saying no without an alternative.",next:"care"},
  care:{type:"story",room:"care",kicker:"Act 2 · The customer care centre",title:"Week 2. The phones have not stopped.",
   body:()=>F("blamed")?"After the “don't share your details” post, 3,400 calls are waiting. Two agents resigned this morning.":F("apology")?"Since Margaret was called and reimbursed, the queue has eased. For the first time in a week, a caller said thank you.":"The queue is long and the mood is grim. Customers keep asking the same thing: could this happen to me?",
@@ -361,10 +365,10 @@ const N={
  d4:{type:"choice",room:"care",ch:4,kicker:"Act 2 · Discovery",q:"Mei's recordings are a start. How do you run the next round of customer interviews?",
   says:[["sam","I can pull any group you want: victims, near-misses, everyday customers paying someone new, or people who just moved their money to another bank."]],
   opts:[
-   {t:"Ask customers which new security features they want",e:{t:0,v:-1,r:0},q:"poor",o:"You get a wish list. People are poor at predicting what they will do, and nobody asks for the thing that would have stopped their scam."},
-   {t:"Run switch interviews with a mix: scam victims, near-misses who stopped in time, and customers who just moved their money to another bank. Rebuild each story event by event: what was happening, what they did, what they felt",e:{t:7,v:3,r:0},q:"best",f:"mixed",o:"The near-misses are gold: three of them hesitated at exactly the same moment. The customers who left tell you exactly when trust broke."},
-   {t:"Survey all 1.2 million customers",e:{t:-2,v:-2,r:-1},q:"poor",o:"11% reply. Most say \u201cmake it safer but don't slow me down\u201d. You knew that already."},
-   {t:"Let AI summarise all 40 hours and share the summary with leadership",e:{t:2,v:1,r:0},q:"ok",o:"Fast and useful for themes, but it flattens the moment Margaret's voice broke. Mei insists you listen to six calls yourselves."}],
+   {t:"Ask a broad sample of customers which security features would make them feel safe enough to stay with Corella",e:{t:0,v:-1,r:0},q:"poor",o:"You get a wish list. People are poor at predicting what they will do, and nobody asks for the thing that would have stopped their scam."},
+   {t:"Interview victims, near-misses and recent leavers, and walk through exactly what happened, step by step, on the day",e:{t:7,v:3,r:0},q:"best",f:"mixed",o:"The near-misses are gold: three of them hesitated at exactly the same moment. The customers who left tell you exactly when trust broke."},
+   {t:"Survey all 1.2 million customers so the findings are statistically robust and nobody can dismiss them as anecdotes",e:{t:-2,v:-2,r:-1},q:"poor",o:"11% reply. Most say \u201cmake it safer but don't slow me down\u201d. You knew that already."},
+   {t:"Use AI to summarise all 40 hours of recordings into themes, then share the summary with the leadership team",e:{t:2,v:1,r:0},q:"ok",o:"Fast and useful for themes, but it flattens the moment Margaret's voice broke. Mei insists you listen to six calls yourselves."}],
   lesson:"Jobs to be done says people hire products to make progress in a particular situation. Switch interviews, from Bob Moesta and Chris Spiek, rebuild what a person actually did, event by event, instead of asking what they want. Use AI to help synthesis, not to replace listening.",next:"forces"},
  forces:{type:"sort",room:"care",ch:4,kicker:"Act 2 · The Forces of Progress",q:"Customers are moving their money to the Big Four. Sort what they told you into the four Forces of Progress.",
   says:[["mei","Push and pull move people to switch. Anxiety and habit hold them back. Which force can Corella actually change?"]],
@@ -375,10 +379,10 @@ const N={
  d5:{type:"choice",room:"care",ch:4,kicker:"Act 2 · The pattern",q:()=>`Kai lays four insight cards on the table. Which one explains the scams?${F("mixed")?" The near-miss calls make one of them stand out.":" Without the near-miss calls, two cards look equally likely."}`,
   says:[["mei","Whatever we choose here decides what we build next. Choose carefully."]],
   opts:[
-   {t:"Victims use weak passwords",e:{t:-4,v:-2,r:0},q:"poor",o:"No accounts were hacked. Every victim sent the money themselves."},
-   {t:"Scammers create panic by phone, then coach the victim to pay a new payee instantly, and nothing in the app interrupts that moment",e:{t:6,v:3,r:0},q:"best",f:"root",o:"It fits 41 of the 50 stories you heard, and Kai's data agrees: 78% of scams are a first payment over $5,000 to someone new. The scam happens in a two-minute window that Corella controls. (Fictional figures.)"},
-   {t:"Older customers do not understand banking apps",e:{t:-6,v:-2,r:0},q:"poor",o:"The near-misses include several people over 70 who stopped in time. Stereotypes hide the real cause."},
-   {t:"Instant payments are simply too fast",e:{t:0,v:0,r:0},q:"ok",o:"True for these moments, but almost every instant payment is wanted. Speed is the value customers pay for."}],
+   {t:"Victims are using weak passwords, so scammers are getting into accounts and moving the money out themselves",e:{t:-4,v:-2,r:0},q:"poor",o:"No accounts were hacked. Every victim sent the money themselves."},
+   {t:"A caller creates panic and coaches the victim to pay someone new, and nothing in the app interrupts",e:{t:6,v:3,r:0},q:"best",f:"root",o:"It fits 41 of the 50 stories you heard, and Kai's data agrees: 78% of scams are a first payment over $5,000 to someone new. The scam happens in a two-minute window that Corella controls. (Fictional figures.)"},
+   {t:"Older customers find the app confusing, so they are easier to talk into payments they don't fully understand",e:{t:-6,v:-2,r:0},q:"poor",o:"The near-misses include several people over 70 who stopped in time. Stereotypes hide the real cause."},
+   {t:"Instant payments simply move too fast, so there is no window to stop the money once it has been sent",e:{t:0,v:0,r:0},q:"ok",o:"True for these moments, but almost every instant payment is wanted. Speed is the value customers pay for."}],
   lesson:"Synthesis turns many stories into one problem worth solving. Look for the moment where the customer's job breaks down, and test your insight against the cases that do not fit.",next:"studio"},
  studio:{type:"story",room:"studio",kicker:"Act 3 · The design studio",title:()=>F("rushed")?"Week 3. The two-week Scam Shield went live yesterday.":"Week 3. The wall is covered in sticky notes.",
   body:()=>F("rushed")?"It blocks every payment over $1,000 to a new payee. Dev's rent was blocked twice. Luca could not pay his coffee supplier. 9,000 complaints arrived overnight, and scams still got through on smaller payments.":"Mei has mapped every step of a scam onto the wall. The red notes cluster around one moment: the first payment to someone new, made in a hurry, often while still on the phone.",
@@ -392,10 +396,10 @@ const N={
  d6:{type:"choice",room:"studio",ch:5,kicker:"Act 3 · Design the experiment",q:()=>F("rushed")?"Roll back the blunt shield, then decide what to test instead.":"What do you test?",
   says:[["tom","An AI-built clickable prototype takes a few hours. A live 5% test takes one to two weeks, depending on how many first-time payments come through. Anything bigger is months."]],
   opts:[
-   {t:"“Pause and check”: for a first-time payee over $5,000, a short hold, a plain warning that quotes the scammer's own script, and one tap to call Corella back. Test with 5% of customers for four weeks",e:()=>F("root")?{t:10+(F("deep")?2:0),v:5,r:-1}:{t:5,v:2,r:-1},q:"best",f:"pause",o:()=>F("root")?`Scam losses in the test group fall 61%. Only 1 in 200 genuine payments is paused${F("deep")?", and customers call the pause \u201creassuring\u201d, not annoying":""}. (Fictional results.)`:"Losses fall 22%. You targeted the right moment, but missed the phone-call signal your insight work could have found."},
-   {t:"Block all new payees over $1,000 for 24 hours",e:{t:-8,v:-6,r:0},q:"poor",f:"blunt",o:"Scams drop, and so do payments. Luca moves his business account to Nimbus."},
-   {t:"Email every customer a scam awareness guide",e:{t:-1,v:0,r:0},q:"poor",o:"Open rate 14%. Scammers now start their calls with: “Ignore the email from Corella.”"},
-   {t:"Build an AI model to score every payment before testing anything",e:{t:3,v:-4,r:-3},q:"ok",o:"Promising, but four months before you learn anything. The runway ticks."}],
+   {t:"For first payments over $5,000 to someone new, add a brief pause and call-back, tested on 5% of customers",e:()=>F("root")?{t:10+(F("deep")?2:0),v:5,r:-1}:{t:5,v:2,r:-1},q:"best",f:"pause",o:()=>F("root")?`Scam losses in the test group fall 61%. Only 1 in 200 genuine payments is paused${F("deep")?", and customers call the pause \u201creassuring\u201d, not annoying":""}. (Fictional results.)`:"Losses fall 22%. You targeted the right moment, but missed the phone-call signal your insight work could have found."},
+   {t:"Hold every payment over $1,000 to a new payee for 24 hours, so customers have a full day to spot a scam",e:{t:-8,v:-6,r:0},q:"poor",f:"blunt",o:"Scams drop, and so do payments. Luca moves his business account to Nimbus."},
+   {t:"Email every customer a clear scam awareness guide, with the scripts scammers use, so they recognise the call",e:{t:-1,v:0,r:0},q:"poor",o:"Open rate 14%. Scammers now start their calls with: “Ignore the email from Corella.”"},
+   {t:"Train an AI model to score every payment for scam risk, and only test once it is accurate enough to trust",e:{t:3,v:-4,r:-3},q:"ok",o:"Promising, but four months before you learn anything. The runway ticks."}],
   lesson:"A good experiment tests one clear, falsifiable hypothesis at the riskiest point, with the smallest audience and a success measure set in advance.",next:"eng"},
  eng:{type:"story",room:"eng",kicker:"Act 4 · The engineering bay",title:"Week 7. Everyone wants something built next.",
   body:()=>`${F("pause")?"Pause and check works in the test.":"The test results are thin."} Now every executive has a favourite item for the backlog, and Tom's team can only build two things this quarter.`,
@@ -409,26 +413,26 @@ const N={
  d7:{type:"choice",room:"eng",ch:6,kicker:"Act 4 · GIST: the next Step",q:"Sam wants the Scam Shield copy built first, but the evidence points elsewhere. In GIST, ideas earn their way into the build through Steps. What do you do next?",
   says:[["priya","Just build the Scam Shield. I've told the board it's coming."],["tom","We can run one bigger Step and one small one this month."]],
   opts:[
-   {t:"Build Sam's Scam Shield first. The CEO has asked for it",e:{t:-4,v:-2,r:-1},q:"poor",o:"The lowest confidence and the biggest cost. Six weeks later the copy launches, scam losses barely move, because it targets the Big Four's customers, not the moment Corella's customers are scammed. Sam asks why nobody said so."},
-   {t:"Take the ICE scores to Sam first. Show that the evidence backs Pause and check, while copying the Big Four rests only on opinions and doesn't target the moment Corella's customers are scammed. Offer a cheap Step to test Sam's idea too, so the data decides. Then extend Pause and check to 30% of customers and prototype-test payee name check",e:{t:9,v:6,r:0},q:"best",f:"rollout",o:"Sam studies the table for a long minute. \u201cFine. Test it. If the data says no, it's dead.\u201d A one-week fake-door test shows few customers even notice the Scam Shield copy, while Pause and check keeps cutting losses at 30% with false alarms under 1%. Sam presents the results to the board as the team's win. (Fictional results.)"},
-   {t:"Ship dark mode first. It has the most data behind it",e:{t:1,v:-2,r:0},q:"ok",o:"Plenty of data, almost no effect on scam losses. Evidence matters, and so does the goal."},
-   {t:"Put all five ideas on a dated roadmap for the quarter",e:{t:-3,v:-3,r:-1},q:"poor",o:"Dates for ideas nobody has tested. Two slip, one fails, and the board stops believing the roadmap."}],
+   {t:"Build Sam's Scam Shield first. Sam has promised it to the board, and keeping that promise protects your credibility",e:{t:-4,v:-2,r:-1},q:"poor",o:"The lowest confidence and the biggest cost. Six weeks later the copy launches, scam losses barely move, because it targets the Big Four's customers, not the moment Corella's customers are scammed. Sam asks why nobody said so."},
+   {t:"Share the ICE scores with Sam, offer a cheap test of the Scam Shield idea, and expand Pause and check to 30% meanwhile",e:{t:9,v:6,r:0},q:"best",f:"rollout",o:"Sam studies the table for a long minute. \u201cFine. Test it. If the data says no, it's dead.\u201d A one-week fake-door test shows few customers even notice the Scam Shield copy, while Pause and check keeps cutting losses at 30% with false alarms under 1%. Sam presents the results to the board as the team's win. (Fictional results.)"},
+   {t:"Start with dark mode. It has more data behind it than any other idea, and it is quick to ship",e:{t:1,v:-2,r:0},q:"ok",o:"Plenty of data, almost no effect on scam losses. Evidence matters, and so does the goal."},
+   {t:"Put all five ideas on a dated quarterly roadmap so Sam, Sales and the board can see when their item lands",e:{t:-3,v:-3,r:-1},q:"poor",o:"Dates for ideas nobody has tested. Two slip, one fails, and the board stops believing the roadmap."}],
   lesson:"In GIST, an idea earns tasks by passing Steps: small builds and tests that raise confidence. When a senior leader pushes an idea with weak evidence, don't just say no: show the evidence, and offer a cheap Step that tests their idea, so the data decides and they keep face. Update the ICE scores after every Step. Scores like RICE and ICE are inputs to a decision, never the decision.",next:"d8"},
  d8:{type:"choice",room:"eng",ch:7,kicker:"Act 4 · The AI offer",q:"An offshore AI vendor can deliver a scam-detection model in three weeks if Corella sends a year of customer transaction data. What do you do?",
   says:[["tom","Their model is good. Their data handling, I'm less sure."],["helen","Privacy rules are tightening. If this goes wrong, it's a second front page."]],
   opts:[
-   {t:"Send the data. Speed matters most right now",e:{t:-10,v:2,r:0},q:"poor",f:"leak",o:"The model works. Then a journalist asks where Corella's customer data went."},
-   {t:"Form one team of product, design, engineering, data and risk that owns the outcome “reduce scam losses”, and build the model on de-identified data with Helen's team in the room",e:{t:6,v:3,r:-1},q:"best",f:"team",o:"Slower by a month, but the team owns it end to end, and the risk team stops being the department of no."},
-   {t:"Hand AI to a separate innovation lab",e:{t:0,v:-3,r:-1},q:"poor",o:"The lab builds a brilliant demo. The core team never adopts it."},
-   {t:"Skip AI entirely",e:{t:0,v:-1,r:0},q:"ok",o:"Safe for now, but scammers already use AI voice clones. You will fall behind."}],
+   {t:"Send the data under a strict contract. The model is good, and three weeks is far faster than building it ourselves",e:{t:-10,v:2,r:0},q:"poor",f:"leak",o:"The model works. Then a journalist asks where Corella's customer data went."},
+   {t:"Build it with one team that owns scam losses, using de-identified data, with Helen's risk team involved from day one",e:{t:6,v:3,r:-1},q:"best",f:"team",o:"Slower by a month, but the team owns it end to end, and the risk team stops being the department of no."},
+   {t:"Give AI to a dedicated innovation lab, so the core team stays focused on the roadmap and isn't distracted",e:{t:0,v:-3,r:-1},q:"poor",o:"The lab builds a brilliant demo. The core team never adopts it."},
+   {t:"Leave AI for now. The privacy risk is high, and Pause and check is already working without it",e:{t:0,v:-1,r:0},q:"ok",o:"Safe for now, but scammers already use AI voice clones. You will fall behind."}],
   lesson:"Empowered product teams own problems, not tasks. When AI is part of the product, the team must own its value and its risks, including how customer data is used.",next:"d9"},
  d9:{type:"choice",room:"eng",ch:3,kicker:"Act 4 · Plot twist",q:"Nimbus launches a “Zero Scam Guarantee” and hires two of Tom's engineers. How does Corella respond?",
   says:[["jax","Match them and beat them. A 5.5% savings rate, today."],["marcus","Over my dead spreadsheet."]],
   opts:[
-   {t:"Copy Nimbus feature for feature",e:{t:-2,v:-4,r:-1},q:"poor",o:"Always a step behind, and Nimbus sets the agenda."},
-   {t:"Ask Kai who is actually leaving for Nimbus before deciding, then double down where Corella is strongest",e:{t:4,v:6,r:0},q:"best",f:"focus",o:"The data surprises Jax: most people leaving are casual savers chasing rates. Gig workers and small businesses, who need instant payments most, are staying. You protect them at the risky moment and build for them. Nimbus has no answer for small business. (Fictional data.)"},
-   {t:"Start a price war with a 5.5% savings rate",e:{t:2,v:-10,r:-1},q:"poor",o:"Deposits flood in at a loss. Marcus stops speaking to Jax."},
-   {t:"Ignore Nimbus",e:{t:0,v:-2,r:0},q:"ok",o:"Focus is good, but customers are asking you to explain the difference."}],
+   {t:"Launch a matching guarantee quickly, so customers see Corella offers the same protection before more of them leave",e:{t:-2,v:-4,r:-1},q:"poor",o:"Always a step behind, and Nimbus sets the agenda."},
+   {t:"Find out who is actually leaving for Nimbus before responding, then focus on the customers Corella serves best",e:{t:4,v:6,r:0},q:"best",f:"focus",o:"The data surprises Jax: most people leaving are casual savers chasing rates. Gig workers and small businesses, who need instant payments most, are staying. You protect them at the risky moment and build for them. Nimbus has no answer for small business. (Fictional data.)"},
+   {t:"Lift the savings rate to 5.5% to stop deposits flowing out while you work on a longer-term answer",e:{t:2,v:-10,r:-1},q:"poor",o:"Deposits flood in at a loss. Marcus stops speaking to Jax."},
+   {t:"Ignore Nimbus and stay on your own roadmap. Reacting to every competitor move is a distraction",e:{t:0,v:-2,r:0},q:"ok",o:"Focus is good, but customers are asking you to explain the difference."}],
   lesson:"Strategy means choosing where to play and how to win. Know your competitors well enough to decide where not to follow them.",next:"board"},
  board:{type:"story",room:"board",kicker:"Act 5 · The boardroom",title:"Week 10. The board meets at 4pm.",
   body:()=>`The harbour is orange through the glass. ${F("priyaCold")?"Sam barely looks at you.":"Sam gives you a small nod."} Marcus slides a locked board pack across the table.`,
@@ -438,18 +442,18 @@ const N={
  d10:{type:"choice",room:"board",ch:8,kicker:"Act 5 · The money",q:"The investors want a path to profit in 12 months. Which lever do you pull?",
   says:[["marcus","Fastest lever. Go."],["rosa","Please don't say my team."]],
   opts:[
-   {t:"Cut customer care by 30%",e:{t:-10,v:5,r:2},q:"poor",f:"cutcare",o:"Wait times hit 47 minutes. Scammers start posing as Corella's “priority support line”."},
-   {t:"Model each lever's effect on contribution first, then cut what the numbers show is the biggest drain: scam losses, and referral bonuses paid to accounts that leave within 90 days",e:{t:4,v:9,r:3},q:"best",f:"unit",o:"Contribution per customer rises, and so does trust. Marcus updates the model twice and still likes the answer."},
-   {t:"Add a monthly fee to every account",e:{t:-8,v:5,r:2},q:"poor",o:"Revenue rises. So do account closures."},
-   {t:"Push personal loans to every customer",e:{t:-5,v:4,r:1},q:"poor",o:"Loan sales jump, then so do late payments. Helen goes pale."}],
+   {t:"Cut customer care by 30%. It's the biggest cost you control, and most requests can move to chat",e:{t:-10,v:5,r:2},q:"poor",f:"cutcare",o:"Wait times hit 47 minutes. Scammers start posing as Corella's “priority support line”."},
+   {t:"Model which costs fall as trust returns, then cut scam losses and bonuses for accounts that quickly leave",e:{t:4,v:9,r:3},q:"best",f:"unit",o:"Contribution per customer rises, and so does trust. Marcus updates the model twice and still likes the answer."},
+   {t:"Introduce a small monthly fee. Even $3 across 1.2 million customers adds over $40 million a year",e:{t:-8,v:5,r:2},q:"poor",o:"Revenue rises. So do account closures."},
+   {t:"Grow lending. Personal loans earn the highest margin, and existing customers are the cheapest to sell to",e:{t:-5,v:4,r:1},q:"poor",o:"Loan sales jump, then so do late payments. Helen goes pale."}],
   lesson:"Product financials connect product decisions to the P&L. Reducing losses and churn often beats cutting costs that customers feel.",next:"d11"},
  d11:{type:"choice",room:"board",ch:9,kicker:"Act 5 · The price",q:"Sam: “Customers trust us again. Can we charge for it?”",
   says:[["priya","Nimbus gives their guarantee away. What's ours worth?"]],
   opts:[
-   {t:"Keep scam protection free for everyone. Test Corella Plus at $6 a month with 500 small business and gig customers before launching it to all: a scam-loss guarantee, priority call-back and invoicing tools",e:{t:5,v:10,r:1},q:"best",f:"plus",o:"18% of the test group sign up, and churn falls in that group, so you launch with evidence. Safety stays free; Plus is for people who want more. Protection becomes Corella's competitive advantage, and the message is clear. (Fictional results.)"},
-   {t:"Charge $3 a month for scam protection",e:{t:-12,v:5,r:0},q:"poor",o:"Headline: “Corella charges customers not to be robbed.”"},
-   {t:"Keep everything free",e:{t:3,v:-4,r:0},q:"ok",o:"Customers are happy, but you have left the value you created on the table."},
-   {t:"Raise fees quietly in the next terms update",e:{t:-9,v:5,r:0},q:"poor",o:"A customer finds it on page 31. Then everyone does."}],
+   {t:"Keep scam protection free, and test a $6 Plus tier with extra tools for small businesses before rolling it out",e:{t:5,v:10,r:1},q:"best",f:"plus",o:"18% of the test group sign up, and churn falls in that group, so you launch with evidence. Safety stays free; Plus is for people who want more. Protection becomes Corella's competitive advantage, and the message is clear. (Fictional results.)"},
+   {t:"Charge $3 a month for scam protection. Customers now value it, and it helps fund the cost of reimbursements",e:{t:-12,v:5,r:0},q:"poor",o:"Headline: “Corella charges customers not to be robbed.”"},
+   {t:"Keep everything free. Trust is still fragile, and any new charge right now could undo the recovery",e:{t:3,v:-4,r:0},q:"ok",o:"Customers are happy, but you have left the value you created on the table."},
+   {t:"Raise fees gradually in the next terms update, so each change is small enough that few customers notice",e:{t:-9,v:5,r:0},q:"poor",o:"A customer finds it on page 31. Then everyone does."}],
   lesson:"Price the value exchange. Charge for what your best customers value most, keep the essentials fair, and pair any change with a clear value communications strategy.",next:"stage"},
  stage:{type:"story",room:"stage",kicker:"Act 6 · The stage",title:"Day 88. Two rooms, one day.",
   body:()=>`At 10am you present to the regulator. At 3pm Sam hands you the microphone at the all-staff town hall. ${F("silent")||F("blamed")?"The regulator's team has not forgotten Corella's first week.":F("apology")?"The regulator's team mentions the call to Margaret before you sit down.":""}`,
@@ -457,19 +461,19 @@ const N={
  d12:{type:"choice",room:"stage",ch:2,kicker:"Act 6 · The hearing",q:"How do you present Corella's remediation plan?",
   says:[["helen","They can tell the difference between a plan and a performance."]],
   opts:[
-   {t:"Show the data, the test results, what failed, and a 90-day roadmap with measures you will report every month",e:()=>F("pause")?{t:6,v:5,r:0}:{t:3,v:2,r:0},q:"best",f:"open",o:()=>F("pause")?"The 61% fall in losses does the talking. No licence conditions, with monthly reporting.":"Your openness lands, but the evidence is thin. Corella gets 60 more days and monthly check-ins."},
-   {t:"Let the lawyers lead with the minimum disclosure",e:{t:-6,v:-6,r:-1},q:"poor",f:"conditions",o:"Conditions are placed on Corella's licence. It is in tomorrow's papers."},
-   {t:"Promise to stop every scam by June",e:{t:-4,v:-2,r:0},q:"poor",o:"You have set a target nobody can meet. The regulator writes it down."},
-   {t:"Argue scams are an industry problem that telcos and platforms must fix",e:{t:0,v:-1,r:0},q:"ok",o:"Partly true, and they agree others must act. But they asked about your plan."}],
+   {t:"Show what you tested, what worked, what failed, and a 90-day plan with measures you'll report every month",e:()=>F("pause")?{t:6,v:5,r:0}:{t:3,v:2,r:0},q:"best",f:"open",o:()=>F("pause")?"The 61% fall in losses does the talking. No licence conditions, with monthly reporting.":"Your openness lands, but the evidence is thin. Corella gets 60 more days and monthly check-ins."},
+   {t:"Let Legal lead and disclose only what's required, so nothing you say can be used against Corella later",e:{t:-6,v:-6,r:-1},q:"poor",f:"conditions",o:"Conditions are placed on Corella's licence. It is in tomorrow's papers."},
+   {t:"Commit to stopping every scam by June, to show the regulator that Corella is taking this seriously",e:{t:-4,v:-2,r:0},q:"poor",o:"You have set a target nobody can meet. The regulator writes it down."},
+   {t:"Explain that scams are an industry-wide problem, and that telcos and platforms must act alongside the banks",e:{t:0,v:-1,r:0},q:"ok",o:"Partly true, and they agree others must act. But they asked about your plan."}],
   lesson:"Understanding context includes the regulators, partners and stakeholders who shape what is possible. Evidence and transparency build more trust than promises.",next:"d13"},
  d13:{type:"choice",room:"stage",ch:10,kicker:"Act 6 · The town hall",q:"Sam asks you, in front of 420 staff: “How do we make sure this never happens to us again?”",
   says:[["priya","Be honest. They'll know if you're not."]],
   opts:[
-   {t:"Move to a product operating model: long-lived teams that own outcomes like scam losses and customer trust, funded by outcome rather than project, with risk built into every team",e:{t:5,v:6,r:0},q:"best",f:"pom",o:"Applause from engineering. A slow nod from Helen. Sam asks you to lead the change."},
-   {t:"Create a Scam Committee that approves every release",e:{t:1,v:-5,r:-1},q:"poor",o:"Releases slow to a crawl. Scammers do not have a committee."},
-   {t:"Hire a consultancy to run a transformation program",e:{t:0,v:-6,r:-1},q:"poor",o:"The slides are beautiful. Nothing changes in the teams."},
-   {t:"Set a target for features shipped each quarter",e:{t:-4,v:-2,r:0},q:"poor",o:"You have just rebuilt the feature factory that let this happen."}],
-  lesson:"Lasting change comes from how the organisation works: empowered teams, outcome funding and shared ownership of value. That is the shift to the product operating model.",next:"end"},
+   {t:"Keep long-lived teams that own outcomes like scam losses and trust, with risk built into each team",e:{t:5,v:6,r:0},q:"best",f:"pom",o:"Applause from engineering. A slow nod from Helen. Sam asks you to lead the transformation."},
+   {t:"Create a Scam Committee to review every release, so no risky change reaches customers without sign-off",e:{t:1,v:-5,r:-1},q:"poor",o:"Releases slow to a crawl. Scammers do not have a committee."},
+   {t:"Bring in an experienced consultancy to design and run a transformation program across the bank",e:{t:0,v:-6,r:-1},q:"poor",o:"The slides are beautiful. Nothing changes in the teams."},
+   {t:"Set clear quarterly targets for features shipped, so every team is accountable for delivering",e:{t:-4,v:-2,r:0},q:"poor",o:"You have just rebuilt the feature factory that let this happen."}],
+  lesson:"Lasting change comes from how the organisation works: empowered teams, outcome funding and shared ownership of value. That is the shift to the product operating model. It also takes change management: people respond to change in different ways, so explain why it matters, involve teams early, and support people through the uncertainty of new roles and ways of working.",next:"end"},
  end:{type:"end",room:"stage"}
 };
 const SCORED=Object.keys(N).filter(k=>["choice","sort","lock"].includes(N[k].type));
@@ -500,7 +504,7 @@ function render(){
   app.innerHTML=`<div class="card story"><p class="kicker">Monday, 6:12am · Sydney</p><h2>Your phone buzzes. The headline reads: “Bank let scammers take my life savings.”</h2>
   <p>Margaret Wallace, 71, a retired teacher from Newcastle, lost $86,000 in 40 minutes to a caller pretending to be from Corella's fraud team. The voice sounded exactly like a real Corella agent. Corella's app sent every dollar instantly, exactly as it was designed to.</p>
   <p>By 9am the story has two million views. You started as Corella's Head of Product three days ago. Today you walk into the war room.</p>
-  <p><b>Your mission:</b> get Corella through 90 days without losing its customers, its investors or its banking licence. Seventeen decisions and puzzles. Every choice changes the story.</p>
+  <p><b>Your mission:</b> as Head of Product, get Corella through 90 days without losing its customers, its investors or its banking licence. Seventeen decisions and puzzles. Every choice changes the story.</p>
   <div class="ctas"><button class="primary" id="b">Open the case file</button><a class="btn ghost" href="#series">See the masterclasses</a><a class="btn ghost" href="#book">About the book</a></div></div>`;
   $("b").onclick=()=>{T.send("start",{src:T.src});S.node="file";paint(true)};return}
  if(n.type==="file"){
@@ -515,7 +519,7 @@ function render(){
    <div class="tile"><h3>Competitors</h3><ul><li><b>The Big Four banks</b>: trusted, huge and slow, now launching “Scam Shield”</li><li><b>Nimbus</b>: a slick, well-funded rival digital bank</li><li><b>Big tech wallets</b>: own the tap-to-pay moment</li><li><b>Buy now, pay later players</b>: moving into everyday banking</li></ul></div>
    <div class="tile"><h3>The crisis</h3><ul><li>Scam reports up 400% this quarter</li><li>Regulator: a credible plan in 90 days</li><li>Investors: a path to profit in 12 months, or no Series E</li><li>App rating down from 4.7 to 2.1 stars</li></ul></div>
   </div>
-  <h3>Who's who</h3><div class="cast">${Object.keys(P).filter(k=>k!=="reg").map(k=>{const p=P[k];return `<div class="who"><span class="av" style="background:${p[1]}">${p[0]}</span><div><b>${p[2]}</b>${p[3]}. ${p[4]}</div></div>`}).join("")}</div>
+  <h3>Who's who</h3><div class="cast"><div class="who you"><span class="av" style="background:var(--gold);color:#271c4c">YOU</span><div><b>You</b>Head of Product, three days in. You report to Sam, lead the product teams, and work every day with Mei and Tom as your product trio.</div></div>${Object.keys(P).filter(k=>k!=="reg").map(k=>{const p=P[k];return `<div class="who"><span class="av" style="background:${p[1]}">${p[0]}</span><div><b>${p[2]}</b>${p[3]}. ${p[4]}</div></div>`}).join("")}</div>
   <p class="note">Corella Bank, its people and every figure in this story are fictional.</p>
   <button class="go" id="b">Enter the war room</button></div>`;
   $("b").onclick=()=>{T.send("node",{node:"inv"});S.node="inv";paint(true)};return}
@@ -556,11 +560,12 @@ function render(){
  /* choice and rice */
  const tbl="";
  app.innerHTML=`<div class="card"><p class="kicker">${n.kicker} · Decision ${SCORED.indexOf(S.node)+1} of ${SCORED.length}</p>${W}<h2>${val(n.q)}</h2>${says}${tbl}
- <div class="opts">${n.opts.map((o,k)=>`<button class="opt${S.pick===k?" pick":""}" data-k="${k}" ${S.pick!==null?"disabled":""}>${o.t}</button>`).join("")}</div><div id="res"></div></div>`;
+ <div class="opts">${order(S.node,n.opts.length).map(k=>{const o=n.opts[k];return `<button class="opt${S.pick===k?" pick":""}" data-k="${k}" ${S.pick!==null?"disabled":""}>${o.t}</button>`}).join("")}</div><div id="res"></div></div>`;
  if($("calc"))$("calc").onclick=()=>{S.riceShown=true;render()};
  app.querySelectorAll(".opt").forEach(b=>b.onclick=()=>{S.pick=+b.dataset.k;const o=n.opts[S.pick];score(n,{q:o.q,e:val(o.e),t:o.t,o:val(o.o),f:o.f,mi:S.pick})});
  if(S.res)showRes(n);
 }
+function order(id,n){S.order=S.order||{};if(!S.order[id]){const a=[...Array(n).keys()];for(let i=n-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}S.order[id]=a}return S.order[id]}
 function examine(id){if(S.node!=="inv")return;S.found[id]=true;drawRoom("war");render()}
 function score(n,r){
  T.send("answer",{node:S.node,q:r.q});
