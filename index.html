@@ -30,6 +30,8 @@ h3{font-size:18px;font-weight:800}
 a{color:inherit}
 .top{background:var(--violet);color:#f3eefc;padding:18px max(5vw,16px) 0}
 .wrap{max-width:960px;margin:0 auto}
+.ebbar{display:inline-block;margin:10px 0 0 8px;padding:4px 12px;border-radius:999px;background:var(--gold);color:#271c4c;font-size:13px;font-weight:800;text-decoration:none}
+@media(max-width:640px){.ebbar{margin-left:0}}
 .role{display:inline-block;margin:10px 0 0;padding:4px 12px;border-radius:999px;background:rgba(222,198,110,.16);border:1px solid var(--gold);color:var(--gold);font-size:13px;font-weight:800}
 .who.you{grid-column:1/-1;background:light-dark(#fbf8ec,#2a2440);border:1px solid var(--gold);border-radius:12px;padding:10px 12px}
 .who.you .av{font-size:11px}
@@ -123,7 +125,9 @@ th:first-child,td:first-child{text-align:left;white-space:normal}
 .pill{border:1px solid var(--line);border-radius:999px;padding:6px 12px;font-size:14px}
 .epi{margin:12px 0;padding-left:20px}.epi li{margin:8px 0}
 .plan{display:grid;gap:10px;margin:14px 0}
-.rec{display:grid;grid-template-columns:auto minmax(0,1fr);gap:12px;align-items:start;border:1px solid var(--line);border-radius:12px;padding:12px 14px}
+.next{background:var(--violet);color:#f3eefc;border-radius:16px;padding:18px 20px;margin:16px 0}.next h3{color:#fff;font:700 22px/1.2 "Noto Serif",Georgia,serif}.next p{color:#e5e0f5}.next a:not(.btn){color:var(--gold)}.next .ghost{color:#fff}.ebline{font-size:14px;margin:12px 0 0}
+.bk{background:var(--gold);color:#271c4c;padding:8px 16px;min-height:40px;align-self:center}
+.rec{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:12px;align-items:start;border:1px solid var(--line);border-radius:12px;padding:12px 14px}
 .num{font:700 22px "Noto Serif",Georgia,serif;color:var(--indigo);min-width:2ch}
 .offer{background:var(--violet);color:#f3eefc;border-radius:18px;padding:clamp(18px,3vw,28px);margin-top:18px}
 .offer p{color:#f1ecfb}
@@ -144,6 +148,7 @@ th:first-child,td:first-child{text-align:left;white-space:normal}
 .bookcta{margin-top:18px;padding:14px 16px;border-radius:12px;border:1px dashed var(--indigo)}
 .note{font-size:13px;color:var(--soft);margin-top:12px}
 @media(max-width:640px){.file,.cast,.series{grid-template-columns:1fr}.hud{grid-template-columns:repeat(3,minmax(0,1fr))}.rope{grid-column:1/-1;height:44px}.m b{font-size:17px}}
+.hstart{display:flex;flex-wrap:wrap;gap:10px 14px;align-items:center;margin:14px 0 4px}.hstart .primary{font-size:17px;padding:12px 26px}.hstart span{color:#cfc8ea;font-size:14px}
 </style>
 </head>
 <body>
@@ -151,6 +156,8 @@ th:first-child,td:first-child{text-align:left;white-space:normal}
  <p class="brand">Phronesis Advisory · Product Circle Chat · A virtual escape room</p>
  <h1 id="headline">Corella Bank has 90 days.</h1>
  <p class="role">You are the Head of Product</p>
+ <div class="hstart" id="hstart"><button class="primary" id="hgo">Start the challenge</button><span>Free · about 20 minutes · play solo or with your team</span></div>
+ <a class="ebbar" id="ebbar" href="#series">Live masterclasses: early bird saves up to 20% until Sunday 17 January</a>
  <div class="room" id="room"></div>
   <div class="ticker" id="ticker"></div>
  <div class="hud" id="hud"></div>
@@ -158,12 +165,12 @@ th:first-child,td:first-child{text-align:left;white-space:normal}
 <main class="band"><div class="wrap">
  <div id="app"></div>
  <section id="series" class="card">
-  <p class="kicker">Live online · first cohort starts soon · weekends, AU and NZ friendly</p>
+  <p class="kicker">Live online · Foundations: weeknights, 5:30pm Sydney time, 25 January to 5 February · Leadership: 20 and 21 February</p>
   <h2>The Product Management Masterclass series</h2>
   <p>Ten live masterclasses, one for each chapter of Irene Liakos's book <em>Product Management: Creating, Capturing and Growing Value</em>. Every decision in Corella's story comes from one of them.</p>
   <div class="series"><div><h3>Foundations (7)</h3><ol id="found"></ol></div><div><h3>Leadership (3)</h3><ol id="lead" start="8"></ol></div></div>
-  <div class="offer"><h3 id="ebTitle">Early bird offer</h3>
-   <p id="ebText">Book all 7 Foundations masterclasses and pay for 6. Book all 10 and get one Foundations and one Leadership masterclass free. Valid for bookings made by 31 December 2026.</p>
+  <div class="offer"><h3 id="ebTitle">Early bird: save up to 20%</h3>
+   <p id="ebText">Save up to 20%: book all 7 Foundations masterclasses and pay for 6 (save 14%), or book all 10 and get one Foundations and one Leadership masterclass free (save 20%). Ends Sunday 17 January, 11:59pm Sydney time.</p>
    <div class="ctas"><a class="btn primary" href="https://luma.com/productcircle?tag=product+value+masterclass" target="_blank" rel="noopener">View all Product Value Masterclasses</a><a class="btn ghost" id="inv" href="mailto:irene@phronesisadvisory.com">Book all 10 by invoice</a></div>
    <p style="font-size:14px;margin:12px 0 0">Booking for a team or want to pay by invoice? Email <b>irene@phronesisadvisory.com</b> and ask for an invoice for all 10 masterclasses.</p></div>
   <p class="note">This page counts anonymous plays and clicks to improve the game: no cookies and no personal details.</p>
@@ -494,7 +501,9 @@ function go(id){
  S.room=to;if(dead())return end(true);paint(true);
 }
 function dead(){return S.t<=0||S.v<=0||S.r<=0}
-function paint(scroll){drawRoom(S.room);hud();render();if(scroll)$("room").scrollIntoView({behavior:"smooth",block:"start"})}
+function startGame(){T.send("start",{src:T.src});S.node="file";paint(true)}
+function enterWar(){T.send("node",{node:"inv"});S.node="inv";paint(true)}
+function paint(scroll){if($("hstart"))$("hstart").style.display=S.node==="intro"?"flex":"none";drawRoom(S.room);hud();render();if(scroll)(S.node==="file"?app:$("room")).scrollIntoView({behavior:"smooth",block:"start"})}
 function deeper(ch){return `<div class="deeper"><span>Go deeper: <b>Masterclass ${ch}, ${CH[ch-1]}</b>${SUBS[ch-1]?`: ${SUBS[ch-1]}`:""}</span><a href="${LINKS[ch-1]}" target="_blank" rel="noopener">Book this masterclass</a></div>`}
 function render(){
  const n=N[S.node],W=S.wobble?`<div class="alert">${S.wobble}</div>`:"";
@@ -506,9 +515,9 @@ function render(){
   <p>By 9am the story has two million views. You started as Corella's Head of Product three days ago. Today you walk into the war room.</p>
   <p><b>Your mission:</b> as Head of Product, get Corella through 90 days without losing its customers, its investors or its banking licence. Seventeen decisions and puzzles. Every choice changes the story.</p>
   <div class="ctas"><button class="primary" id="b">Open the case file</button><a class="btn ghost" href="#series">See the masterclasses</a><a class="btn ghost" href="#book">About the book</a></div></div>`;
-  $("b").onclick=()=>{T.send("start",{src:T.src});S.node="file";paint(true)};return}
+  $("b").onclick=startGame;return}
  if(n.type==="file"){
-  app.innerHTML=`<div class="card"><p class="kicker">Case file · Corella Bank (fictional)</p><h2>The company, the people, the market</h2>
+  app.innerHTML=`<div class="card"><button class="ghost" id="skip" style="float:right;margin:0 0 8px 12px;padding:6px 14px;min-height:40px;font-size:14px">Skip to the war room</button><p class="kicker">Case file · Corella Bank (fictional)</p><h2>The company, the people, the market</h2>
   <div class="file">
    <div class="tile pos"><h3>Corella's positioning</h3>
     <p class="stmt">For freelancers, gig workers and small businesses who need to get paid and pay others the moment work is done, <b>Corella is the digital bank that moves money in seconds, from one simple app.</b> Unlike the Big Four, Corella is built for people whose income doesn't arrive on a fixed payday.</p>
@@ -522,7 +531,7 @@ function render(){
   <h3>Who's who</h3><div class="cast"><div class="who you"><span class="av" style="background:var(--gold);color:#271c4c">YOU</span><div><b>You</b>Head of Product, three days in. You report to Sam, lead the product teams, and work every day with Mei and Tom as your product trio.</div></div>${Object.keys(P).filter(k=>k!=="reg").map(k=>{const p=P[k];return `<div class="who"><span class="av" style="background:${p[1]}">${p[0]}</span><div><b>${p[2]}</b>${p[3]}. ${p[4]}</div></div>`}).join("")}</div>
   <p class="note">Corella Bank, its people and every figure in this story are fictional.</p>
   <button class="go" id="b">Enter the war room</button></div>`;
-  $("b").onclick=()=>{T.send("node",{node:"inv"});S.node="inv";paint(true)};return}
+  $("b").onclick=enterWar;$("skip").onclick=enterWar;return}
  if(n.type==="inv"){
   const ks=Object.keys(n.clues),got=ks.filter(k=>S.found[k]);
   app.innerHTML=`<div class="card"><p class="kicker">Act 1 · The war room · 9:05am</p><h2>Search the room. Tap the glowing objects to find all five clues.</h2>
@@ -603,12 +612,16 @@ function end(fell){
  app.innerHTML=`<div class="card"><p class="kicker">Day 90 · The verdict</p><h2>${win?"You got Corella out of the spiral":"Corella fell off the tightrope"}</h2>
  <p>${why} Trust ${S.t}, value ${S.v}, runway ${Math.max(0,S.r)} months, ${S.keys} of ${SCORED.length} keys.</p>
  <div class="pills"><span class="pill">Your team title: ${title}</span></div>
+ <div class="next"><p class="kicker" style="color:#cfc8ea">Your next step</p><h3>${weak.length?"Sharpen the call you found hardest":"Take it to the leadership table"}</h3>
+  <p>Masterclass ${recs[0]}: <b>${CH[recs[0]-1]}</b>${SUBS[recs[0]-1]?` (${SUBS[recs[0]-1]})`:""}. A live online masterclass with Irene Liakos, based on the chapter behind this decision. ${recs[0]<=7?"Foundations run on weeknights at 5:30pm Sydney time, 25 January to 5 February.":"Leadership runs on 20 and 21 February."}</p>
+  <div class="ctas"><a class="btn primary" href="${LINKS[recs[0]-1]}" target="_blank" rel="noopener">Book Masterclass ${recs[0]}</a><a class="btn ghost" href="${LUMA}" target="_blank" rel="noopener">See all 10 masterclasses</a></div>
+  <p class="ebline">${days>0?"Early bird: save up to 20% until Sunday 17 January. ":""}Booking for a team? <a href="${INVOICE}">Ask for an invoice</a>.</p></div>
  <h3>Corella's numbers, act by act</h3><p>${fi.pro>=st.pro?`The annual loss moved from ${fm(st.pro)} to ${fm(fi.pro)}, with ${fc(fi.cust)} customers.`:`The annual loss deepened from ${fm(st.pro)} to ${fm(fi.pro)}, with ${fc(fi.cust)} customers.`}</p><div class="scroll">${actTable().replace("<tr><td>Now","<tr style=\"display:none\"><td>Now")}</div>
  <h3>What happened next</h3><ul class="epi">${epi.map(e=>`<li>${e}</li>`).join("")}</ul>
  <h3>${weak.length?"Your personal masterclass plan":"Every strong call. Ready for the leadership table?"}</h3>
  <p>${weak.length?"These are the chapters behind the decisions that tipped your rope. Each one is a live masterclass.":"The Leadership masterclasses take you further into keeping score, pricing and scaling value."}</p>
- <div class="plan">${recs.map(c=>`<div class="rec"><span class="num">${c}</span><div><a href="${LINKS[c-1]}" target="_blank" rel="noopener"><b>${CH[c-1]}</b></a><br><span style="color:var(--soft);font-size:15px">${c<=7?"Foundations":"Leadership"} masterclass${SUBS[c-1]?`: ${SUBS[c-1]}`:""}</span></div></div>`).join("")}</div>
- <div class="ctas">${recs.length===1?`<a class="btn" href="${LINKS[recs[0]-1]}" target="_blank" rel="noopener" style="background:var(--indigo);color:#fff">Book this masterclass</a>`:`<a class="btn" href="#series" style="background:var(--indigo);color:#fff">Book your masterclasses</a>`}<a class="btn ghost" href="${INVOICE}">Book all 10 by invoice</a><button class="ghost" id="copy">Copy my result</button><button class="ghost" id="again">Play again</button></div>
+ <div class="plan">${recs.map(c=>`<div class="rec"><span class="num">${c}</span><div><a href="${LINKS[c-1]}" target="_blank" rel="noopener"><b>${CH[c-1]}</b></a><br><span style="color:var(--soft);font-size:15px">${c<=7?"Foundations":"Leadership"} masterclass${SUBS[c-1]?`: ${SUBS[c-1]}`:""}</span></div><a class="btn bk" href="${LINKS[c-1]}" target="_blank" rel="noopener">Book</a></div>`).join("")}</div>
+ <div class="ctas">${recs.length===1?`<a class="btn" href="${LINKS[recs[0]-1]}" target="_blank" rel="noopener" style="background:var(--indigo);color:#fff">Book this masterclass</a>`:`<a class="btn" href="${LUMA}" target="_blank" rel="noopener" style="background:var(--indigo);color:#fff">See all 10 masterclasses</a>`}<a class="btn ghost" href="${INVOICE}">Book all 10 by invoice</a><button class="ghost" id="copy">Copy my result</button><button class="ghost" id="again">Play again</button></div>
  <p class="note" id="copied"></p>
  <div class="bookcta">Want the thinking behind every decision? <a href="${BOOK}" target="_blank" rel="noopener"><b>Read about the book</b></a> and <a href="${WAITLIST}" target="_blank" rel="noopener"><b>join the waitlist</b></a>.</div>
  <details><summary>Review your decisions</summary><ol>${S.log.map(l=>`<li><b>${l.q}</b><br>${l.t}${l.q2!=="best"&&l.best?`<br><span style="color:var(--soft)">Stronger: ${l.best}</span>`:""}</li>`).join("")}</ol></details>
@@ -621,12 +634,13 @@ function end(fell){
 $("found").innerHTML=CH.slice(0,7).map((c,i)=>`<li><a href="${LINKS[i]}" target="_blank" rel="noopener">${c}</a>${SUBS[i]?`<br><span class="sub">${SUBS[i]}</span>`:""}</li>`).join("");
 $("lead").innerHTML=CH.slice(7).map((c,i)=>`<li><a href="${LINKS[i+7]}" target="_blank" rel="noopener">${c}</a>${SUBS[i+7]?`<br><span class="sub">${SUBS[i+7]}</span>`:""}</li>`).join("");
 $("inv").href=INVOICE;
-const days=Math.ceil((new Date("2026-12-31T23:59:59+11:00")-Date.now())/864e5);
-if(days>0)$("ebTitle").textContent=`Early bird: ${days} day${days===1?"":"s"} left`;else{$("ebTitle").textContent="Book your place";$("ebText").textContent="Choose single masterclasses or the full Foundations and Leadership series."}
+const days=Math.ceil((new Date("2027-01-17T23:59:59+11:00")-Date.now())/864e5);
+if(days>0)$("ebTitle").textContent=`Early bird: save up to 20%, ${days} day${days===1?"":"s"} left`;else{$("ebTitle").textContent="Book your place";$("ebText").textContent="Choose single masterclasses or the full Foundations and Leadership series."}
 reset();paint(false);
+$("hgo").onclick=startGame;
 T.send("open",{src:T.src});
 document.addEventListener("click",e=>{const el=e.target.closest("a,button");if(!el)return;
- const where=el.closest("#series")?"list":el.closest(".deeper")?"deeper":el.closest(".plan,.rec,.bookcta")?"results":el.closest("#book")?"book":el.closest(".ctas")&&S.node==="end"?"results":"page";
+ const where=el.closest(".next")?"next":el.id==="ebbar"?"top":el.closest("#series")?"list":el.closest(".deeper")?"deeper":el.closest(".plan,.rec,.bookcta")?"results":el.closest("#book")?"book":el.closest(".ctas")&&S.node==="end"?"results":"page";
  let t="";const href=el.getAttribute("href")||"";
  if(el.tagName==="A"){const i=LINKS.indexOf(href);
   if(i>=0&&href!==LUMA)t="mc"+(i+1);else if(href===LUMA)t="mcAll";else if(href.startsWith("mailto:"))t="invoice";else if(href===WAITLIST)t="waitlist";else if(href===BOOK)t="book";else if(href==="#series")t="seeSeries";else if(href==="#book")t="aboutBook";else return}
