@@ -148,7 +148,38 @@ th:first-child,td:first-child{text-align:left;white-space:normal}
 .bookcta{margin-top:18px;padding:14px 16px;border-radius:12px;border:1px dashed var(--indigo)}
 .note{font-size:13px;color:var(--soft);margin-top:12px}
 @media(max-width:640px){.file,.cast,.series{grid-template-columns:1fr}.hud{grid-template-columns:repeat(3,minmax(0,1fr))}.rope{grid-column:1/-1;height:44px}.m b{font-size:17px}}
-.hstart{display:flex;flex-wrap:wrap;gap:10px 14px;align-items:center;margin:14px 0 4px}.hstart .primary{font-size:17px;padding:12px 26px}.hstart span{color:#cfc8ea;font-size:14px}
+.top .wrap{position:relative}
+.hstart{display:flex;flex-wrap:wrap;gap:10px 14px;align-items:center;margin:14px 0 4px}.hstart .primary{font-size:17px;padding:12px 26px;background:#fff;color:#271c4c}
+@media(min-width:861px){.hstart{position:absolute;top:0;right:0;margin:0;flex-direction:column;align-items:flex-end;gap:6px}.hstart span{font-size:13px}}.hstart span{color:#cfc8ea;font-size:14px}
+.promise{flex-basis:100%;margin:2px 0 0;color:#fff;font-weight:600;font-size:15px;line-height:1.45;max-width:560px;padding-left:12px;border-left:3px solid var(--gold)}
+.halfway{margin:0 0 14px;padding:10px 14px;border-radius:10px;background:light-dark(#fbf5dc,#3a3118);border:1px solid var(--gold);font-weight:600;font-size:15px}
+.mail{margin:16px 0;padding:18px 20px;border-radius:16px;background:light-dark(var(--lilac),#2a2050);border:2px solid var(--gold)}
+.mail h3{margin:0 0 4px}.mail>p{margin:0 0 12px}
+.mrow{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.mail label{display:block;font-weight:600;font-size:15px}
+.mail input[type=text],.mail input[type=email],.mail input:not([type]){display:block;width:100%;margin-top:4px;font:400 17px Figtree,sans-serif;min-height:48px;padding:8px 12px;border-radius:10px;border:2px solid var(--line);background:var(--panel);color:var(--ink)}
+.mail input[aria-invalid=true]{border-color:#b3261e}
+.mail .consent{display:flex;gap:10px;align-items:flex-start;margin:14px 0 4px;font-weight:400;font-size:15px;line-height:1.45}
+.mail .consent input{width:22px;height:22px;min-height:0;flex:0 0 22px;margin:1px 0 0;accent-color:var(--indigo)}
+.interest{border:0;padding:0;margin:14px 0 0}.interest legend{font-weight:600;font-size:15px;padding:0;margin-bottom:2px}.interest .consent{margin:8px 0 0}
+.mail .hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
+.merr{color:#b3261e;font-weight:600;margin:6px 0 0;min-height:1em}
+.mpriv{font-size:14px;margin:10px 0 0}
+.linkbtn{background:none;border:0;padding:0;color:var(--indigo);font:inherit;font-weight:700;text-decoration:underline;cursor:pointer;min-height:0}
+.report{margin:16px 0;padding:18px 20px;border-radius:16px;background:var(--panel);border:2px solid var(--indigo)}
+.report h3{margin:0 0 8px}.report h4{margin:18px 0 6px;font-size:17px}
+.mstat{padding:10px 12px;border-radius:10px;background:light-dark(#e8f5f1,#17332e);font-size:15px}.mstat.failed{background:light-dark(#fdeeee,#3a1d1d)}.mstat.preview{background:light-dark(#fbf5dc,#3a3118)}
+.rgrid{display:flex;flex-wrap:wrap;gap:10px;margin:12px 0}.rgrid div{flex:1 1 110px}
+.rgrid div{background:light-dark(var(--lilac),#2a2050);border-radius:10px;padding:8px 10px;font-size:13px;color:var(--soft)}.rgrid b{display:block;font-size:16px;color:var(--ink)}
+.hard{border-left:3px solid var(--gold);padding:2px 0 2px 12px;margin:0 0 14px}.hard p{margin:6px 0}
+.lbl{display:inline-block;font-size:12px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:var(--indigo);margin-right:4px}
+.cert{font-weight:600}
+.reward{background:var(--violet);color:#f3eefc;border-radius:14px;padding:16px 18px;margin:16px 0}.reward h4{color:#fff;margin:0 0 4px}
+.codes{list-style:none;padding:0;margin:10px 0}.codes li{display:flex;justify-content:space-between;gap:10px;align-items:center;flex-wrap:wrap;padding:8px 0;border-bottom:1px solid #3b2f6b}
+.ends{color:var(--gold);font-weight:600}
+.code{font:800 17px ui-monospace,Menlo,monospace;letter-spacing:.08em;color:var(--violet);background:var(--gold);border-radius:8px;padding:2px 10px;display:inline-block;margin:4px 0}
+.privacy{margin:12px 0 0;font-size:15px}.privacy summary{font-weight:700;cursor:pointer}.privacy p{margin:8px 0}
+@media(max-width:560px){.mrow{grid-template-columns:1fr}}
 </style>
 </head>
 <body>
@@ -170,11 +201,18 @@ th:first-child,td:first-child{text-align:left;white-space:normal}
   <p>Ten live masterclasses, one for each chapter of Irene Liakos's book <em>Product Management: Creating, Capturing and Growing Value</em>. Every decision in Corella's story comes from one of them.</p>
   <div class="series"><div><h3>Foundations (7)</h3><ol id="found"></ol></div><div><h3>Leadership (3)</h3><ol id="lead" start="8"></ol></div></div>
   <div class="offer"><h3 id="ebTitle">Early bird: save up to 20%</h3>
-   <p id="ebText">Save up to 20%: book all 7 Foundations masterclasses and pay for 6 (save 14%), or book all 10 and get one Foundations and one Leadership masterclass free (save 20%). Ends Sunday 17 January, 11:59pm Sydney time.</p>
+   <p id="ebText">Early bird: 20% off any single masterclass until Sunday 17 January, 11:59pm Sydney time. Want to save more? Book all 7 Foundations masterclasses and save 20%. Book all 10 masterclasses and get up to 25% off. Email <a href="mailto:irene@phronesisadvisory.com"><b>irene@phronesisadvisory.com</b></a> to ask for a discount code or an invoice. Places are limited.</p>
    <div class="ctas"><a class="btn primary" href="https://luma.com/productcircle?tag=product+value+masterclass" target="_blank" rel="noopener">View all Product Value Masterclasses</a><a class="btn ghost" id="inv" href="mailto:irene@phronesisadvisory.com">Book all 10 by invoice</a></div>
    <p style="font-size:14px;margin:12px 0 0">Booking for a team or want to pay by invoice? Email <b>irene@phronesisadvisory.com</b> and ask for an invoice for all 10 masterclasses.</p></div>
-  <p class="note">This page counts anonymous plays and clicks to improve the game: no cookies and no personal details.</p>
-  <p class="note">Taught by Irene Liakos, founder of Phronesis Advisory: 25+ years in product across Telstra, Optus, Citi, Virgin Mobile and startups, and trainer through AGSM @ UNSW, General Assembly and ICAgile.</p>
+  <p class="note">This page counts anonymous plays and clicks to improve the game, with no cookies. If you ask for your results report, we store your first name, email and results. <a href="#privacy" class="openpriv">Privacy note</a></p>
+  <form name="corella-lead" data-netlify="true" netlify-honeypot="bot-field" hidden><input name="bot-field"><input name="subject"><input name="name"><input type="email" name="email"><input name="interested"><input name="invoice"><input name="team-title"><input name="escaped"><input name="keys"><input name="recommended-masterclasses"><input name="hardest-decisions"><input name="source"><input name="consent"></form>
+  <details id="privacy" class="privacy"><summary>Privacy note</summary>
+   <p><b>What we collect.</b> If you ask for your results report, we collect your first name, your email address, the consent you gave and when you gave it, and your game results. Separately, the game counts anonymous plays and clicks, with no cookies and no personal details.</p>
+   <p><b>Why.</b> To send your report and exclusive reward and, because you agreed, 💡Product Circle⭕Chat communications. We never sell or share your details.</p>
+   <p><b>Where it's kept.</b> In Phronesis Advisory's private storage with our website host, Netlify. Only Irene can see it.</p>
+   <p><b>Unsubscribe or delete.</b> Reply to any email from us, or email <a href="mailto:irene@phronesisadvisory.com">irene@phronesisadvisory.com</a>, to unsubscribe or ask us to delete your details.</p>
+  </details>
+  <p class="note">Taught by Irene Liakos, founder of Phronesis Advisory: 25+ years in product across Telstra, Optus, Citi, Virgin Mobile and startups, and trainer through AGSM @ UNSW and General Assembly.</p>
  </section>
  <section id="book" class="card bookcard">
   <div class="cover" aria-hidden="true"><svg viewBox="0 0 120 92"><circle cx="40" cy="34" r="27" fill="none" stroke="#b7ade0" stroke-width="2"/><circle cx="76" cy="34" r="27" fill="none" stroke="#9487d6" stroke-width="2"/><circle cx="58" cy="60" r="27" fill="none" stroke="#caaf51" stroke-width="2"/></svg><span>Product Management</span><small>Creating, Capturing and Growing Value</small><em>Irene Liakos</em></div>
@@ -199,7 +237,7 @@ const T=(()=>{let sid="",day="";try{sid=sessionStorage.getItem("cbsid")||"";day=
  const on=/^https?:$/.test(location.protocol)&&!/claude\.ai|claudeusercontent/.test(location.hostname);
  let queue=Promise.resolve();
  const send=(ev,data={})=>{if(!on)return;const body=JSON.stringify({sid,day,ev,data});queue=queue.then(()=>fetch("/api/track",{method:"POST",keepalive:true,headers:{"content-type":"text/plain"},body})).catch(()=>{})};
- return {send,src};})();
+ return {send,src,sid,day};})();
 const LINKS=["https://luma.com/0o0qa463","https://luma.com/8eoh0hv5","https://luma.com/a5x5quzf","https://luma.com/6f7mj538","https://luma.com/h6hbbf61","https://luma.com/pppz5z6n","https://luma.com/rsx3kyvh","https://luma.com/uy4sajpz","https://luma.com/it7y6mgp","https://luma.com/b13nahev"];
 /* Luma subtitle for each masterclass; leave "" until known */
 const SUBS=["The Mindset Shift","Know Your Landscape","Set the Anchor","Finding the Right Problem","Experiment to Impact","Deciding What to Build and When","The Scaffolding","Speaking the Language of the C-Suite","Pricing Is the Value Exchange",""];
@@ -503,7 +541,7 @@ function go(id){
 function dead(){return S.t<=0||S.v<=0||S.r<=0}
 function startGame(){T.send("start",{src:T.src});S.node="file";paint(true)}
 function enterWar(){T.send("node",{node:"inv"});S.node="inv";paint(true)}
-function paint(scroll){if($("hstart"))$("hstart").style.display=S.node==="intro"?"flex":"none";drawRoom(S.room);hud();render();if(scroll)(S.node==="file"?app:$("room")).scrollIntoView({behavior:"smooth",block:"start"})}
+function paint(scroll){if($("hstart"))$("hstart").style.display=S.node==="intro"?"flex":"none";drawRoom(S.room);hud();render();if(S.node==="eng"){const c=app.querySelector(".card");if(c&&!c.querySelector(".halfway"))c.insertAdjacentHTML("afterbegin",'<p class="halfway">Halfway there. Make it to the end to unlock your personal results report and exclusive reward.</p>')}if(scroll)(S.node==="file"?app:$("room")).scrollIntoView({behavior:"smooth",block:"start"})}
 function deeper(ch){return `<div class="deeper"><span>Go deeper: <b>Masterclass ${ch}, ${CH[ch-1]}</b>${SUBS[ch-1]?`: ${SUBS[ch-1]}`:""}</span><a href="${LINKS[ch-1]}" target="_blank" rel="noopener">Book this masterclass</a></div>`}
 function render(){
  const n=N[S.node],W=S.wobble?`<div class="alert">${S.wobble}</div>`:"";
@@ -514,6 +552,7 @@ function render(){
   <p>Margaret Wallace, 71, a retired teacher from Newcastle, lost $86,000 in 40 minutes to a caller pretending to be from Corella's fraud team. The voice sounded exactly like a real Corella agent. Corella's app sent every dollar instantly, exactly as it was designed to.</p>
   <p>By 9am the story has two million views. You started as Corella's Head of Product three days ago. Today you walk into the war room.</p>
   <p><b>Your mission:</b> as Head of Product, get Corella through 90 days without losing its customers, its investors or its banking licence. Seventeen decisions and puzzles. Every choice changes the story.</p>
+  <p class="halfway" style="margin:16px 0 0">Make it to the end and unlock your personal results report and an exclusive reward, just for you.</p>
   <div class="ctas"><button class="primary" id="b">Open the case file</button><a class="btn ghost" href="#series">See the masterclasses</a><a class="btn ghost" href="#book">About the book</a></div></div>`;
   $("b").onclick=startGame;return}
  if(n.type==="file"){
@@ -582,7 +621,7 @@ function score(n,r){
  if(M[S.node]&&r.mi!==undefined){const m=val(M[S.node][r.mi]);S.cust=Math.max(0,S.cust+m[0]*1000);S.rx+=m[1];S.cost+=m[2]}
  S.t=cl(S.t+r.e.t);S.v=cl(S.v+r.e.v);S.r+=r.e.r;if(r.q==="best")S.keys++;if(r.f)S.f[r.f]=true;
  const best=n.opts?n.opts.find(o=>o.q==="best").t:null;
- S.log.push({ch:n.ch,q:val(n.q),t:r.t,q2:r.q,best});S.res=r;hud();render();
+ S.log.push({node:S.node,ch:n.ch,q:val(n.q),t:r.t,q2:r.q,best,lesson:n.lesson});S.res=r;hud();render();
 }
 function showRes(n){
  const r=S.res,sg=v=>(v>0?"+":"")+v,best=n.opts?n.opts.find(o=>o.q==="best").t:null,over=dead();
@@ -592,6 +631,89 @@ function showRes(n){
  <button class="go" id="next">${over?"See what happened":n.next==="end"?"Leave the building":"Continue"}</button>`;
  $("next").onclick=()=>over?end(true):go(n.next);
 }
+/* ---- Email step, personal report and reward ----
+   The reward, codes and end date are set in reward.json only. */
+let REWARD=null;const T0=Date.now();
+const LIVE=/^https?:$/.test(location.protocol)&&!/claude\.ai|claudeusercontent/.test(location.hostname);
+fetch("reward.json",{cache:"no-store"}).then(r=>r.ok?r.json():null).then(j=>{REWARD=j}).catch(()=>{});
+function liveReward(){const rw=REWARD;if(!rw||/\[(REWARD|CODE|DATE)\]|PLACEHOLDER|TBC/i.test(JSON.stringify(rw)))return null;
+ const eb=rw.earlyBird&&!isNaN(Date.parse(rw.earlyBird.endsAt))&&Date.parse(rw.earlyBird.endsAt)>Date.now()?rw.earlyBird:null,bundles=Array.isArray(rw.bundles)?rw.bundles:[];
+ return eb||bundles.length?{...rw,eb,bundles}:null}
+const CLAIM="mailto:irene@phronesisadvisory.com?subject="+encodeURIComponent("Corella reward: claiming my saving")+"&body="+encodeURIComponent("Hi Irene,\n\nI finished the Corella Bank escape room. I'm interested in:\n[ ] Early bird: 20% off a single masterclass\n[ ] All 7 Foundations masterclasses (save 20%)\n[ ] All 10 Foundations and Leadership masterclasses (save 25%)\n\nPlease send me:\n[ ] a discount code\n[ ] an invoice\n\nThanks");
+const escH=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const EMAIL_OK=/^[^\s@<>()",;:]{1,64}@[A-Za-z0-9.-]{1,190}\.[A-Za-z]{2,}$/;
+function hardest(){const nb=S.log.filter(l=>l.q2!=="best");return [...nb.filter(l=>l.q2==="poor"),...nb.filter(l=>l.q2==="ok")].slice(0,3)}
+function interestHTML(){const rw=liveReward();if(!rw||!rw.bundles.length)return "";const opts=rw.bundles.map(b=>b.label);
+ return `<fieldset class="interest"><legend>${escH(rw.interestQuestion||"Which savings interest you?")}</legend>${opts.map((o,i)=>`<label class="consent"><input type="checkbox" name="interest" value="${escH(o)}" id="mi${i}"><span>${escH(o)}</span></label>`).join("")}
+ <label class="consent"><input type="checkbox" id="minv"><span>I'd prefer an invoice</span></label><p class="note" style="margin:4px 0 0">${escH(rw.places||"")}</p></fieldset>`}
+function mailCard(){return `<div class="mail" id="mail"><h3>Your report and exclusive reward are ready</h3><p>Tell us where to send them.</p>
+ <form id="mf" novalidate><div class="mrow"><label for="mname">First name<input id="mname" autocomplete="given-name" maxlength="40" required></label><label for="memail">Email<input id="memail" type="email" autocomplete="email" maxlength="254" required></label></div>
+ ${interestHTML()}
+ <label class="hp" aria-hidden="true">Company<input id="mco" tabindex="-1" autocomplete="off"></label>
+ <label class="consent" for="mok"><input type="checkbox" id="mok" required><span>I agree to receive 💡Product Circle⭕Chat communications, and you'll send me my results and exclusive reward. I can unsubscribe at any time.</span></label>
+ <p class="merr" id="merr" role="alert"></p>
+ <div class="ctas"><button class="primary" id="msend">Send my report and reward</button><button type="button" class="ghost" id="mskip">Not now</button></div>
+ <p class="mpriv"><a href="#privacy" class="openpriv">Privacy note: what we collect, why, and how to unsubscribe or ask for deletion</a></p></form></div>`}
+function wireMail(){if(!$("mf"))return;
+ if(!S.sentSeen){S.sentSeen=true;T.send("step",{step:"email_seen"})}
+ $("mskip").onclick=()=>{$("mailbox").innerHTML=`<p class="note">No problem. Your score and masterclass links are below. <button class="linkbtn" id="mback">Get my report after all</button></p>`;$("mback").onclick=()=>{$("mailbox").innerHTML=mailCard();wireMail()}};
+ $("mf").onsubmit=async e=>{e.preventDefault();
+  const name=$("mname").value.replace(/[<>]/g,"").trim(),email=$("memail").value.trim(),err=$("merr"),btn=$("msend");
+  ["mname","memail","mok"].forEach(i=>$(i).removeAttribute("aria-invalid"));
+  const bad=(m,id)=>{err.textContent=m;$(id).setAttribute("aria-invalid","true");$(id).focus();btn.disabled=false;btn.textContent="Send my report and reward"};
+  if(!name)return bad("Please add your first name.","mname");
+  if(email.length>254||!EMAIL_OK.test(email))return bad("Please check your email address, for example name@company.com.","memail");
+  if(!$("mok").checked)return bad("Please tick the box to agree, so we can send your report and reward.","mok");
+  err.textContent="";btn.disabled=true;btn.textContent="Sending…";
+  T.send("step",{step:"email_submit"});if(document.querySelector('#mf input[name="interest"]:checked'))T.send("step",{step:"email_interest"});
+  let status="preview";
+  if(LIVE){status="failed";try{
+   const interest=[...document.querySelectorAll('#mf input[name="interest"]:checked')].map(i=>i.value),invoice=!!($("minv")&&$("minv").checked);S.interest=interest;
+   const r=await fetch("/api/lead",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({name,email,consent:true,interest,invoice,company:$("mco").value,elapsed:Math.round((Date.now()-T0)/1000),src:T.src,result:S.result})});
+   const j=await r.json().catch(()=>({}));
+   if(r.ok&&j.ok){status="saved";
+    if(j.notify){const R=S.result,f=new URLSearchParams({"form-name":"corella-lead","bot-field":"",subject:`Corella escape room: ${name}${interest.length?" wants a saving":""}`,name,email,interested:interest.join("; ")||"Report only",invoice:invoice?"Yes":"No","team-title":R.title,escaped:R.win?"Yes":"No",keys:`${R.keys} of ${SCORED.length}`,"recommended-masterclasses":(j.recs||[]).join("; "),"hardest-decisions":(j.hard||[]).join("; "),source:T.src||"direct",consent:"Yes"});
+     await fetch("/",{method:"POST",headers:{"Content-Type":"application/x-www-form-urlencoded"},body:f.toString()}).catch(()=>{})}}
+   else if(j.error==="email")return bad("Please check your email address, for example name@company.com.","memail");
+   else if(j.error==="name")return bad("Please add your first name.","mname");
+  }catch(x){}}
+  showReport(name,email,status,true)};
+}
+function ebCodeHTML(rw){
+ if(S.ebCode)return `Your code: <b class="code">${escH(S.ebCode)}</b> <button type="button" class="linkbtn copycode" style="color:var(--gold)">Copy</button><br>${escH(rw.eb.howTo||"")}<br>`;
+ if(!LIVE)return "Preview: on the live site, the early bird code appears here for players who finish.<br>";
+ if(S.ebState==="none")return `${escH(rw.eb.fallback||"")}<br>`;
+ return "Unlocking your code…<br>"}
+async function loadEbCode(){const rw=liveReward();if(!rw||!rw.eb||S.ebCode||!LIVE||S.ebState==="loading")return;S.ebState="loading";
+ try{const r=await fetch("/api/reward",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({sid:T.sid,day:T.day})});const j=await r.json();
+  if(j.ok&&j.code){S.ebCode=j.code;S.ebState="ok";T.send("step",{step:"eb_shown"})}else S.ebState="none"}catch(e){S.ebState="none"}
+ if($("ebcode"))$("ebcode").innerHTML=ebCodeHTML(rw)}
+document.addEventListener("click",e=>{const b=e.target.closest(".copycode");if(!b||!S.ebCode)return;navigator.clipboard.writeText(S.ebCode).then(()=>b.textContent="Copied").catch(()=>{})});
+function rewardHTML(rw,status){const asked=(S.interest||[]).length&&status!=="failed";
+ return `<div class="reward"><p class="kicker" style="color:var(--gold)">Unlocked</p><h4>${escH(rw.title)}</h4><p>${escH(rw.intro||"")}</p>
+ <ul class="codes">${rw.eb?`<li class="ebli"><span><b>${escH(rw.eb.label)}</b><br><span id="ebcode">${ebCodeHTML(rw)}</span><span class="ends">Ends ${escH(rw.eb.endsText)}.</span></span></li>`:""}${rw.bundles.map(o=>`<li><span><b>${escH(o.label)}</b></span></li>`).join("")}</ul>
+ <p>${asked?`You asked about: ${escH(S.interest.join("; "))}. ${escH(rw.followUp||"")}`:escH(rw.claimNote||"")} ${escH(rw.places||"")}</p>
+ <div class="ctas">${asked?"":`<a class="btn primary" href="${CLAIM}" data-r="rewardClaim">Email Irene</a>`}<a class="btn ${asked?"primary":"ghost"}" href="${LUMA}" target="_blank" rel="noopener" data-r="reward" ${asked?"":'style="color:#fff;border-color:#cfc8ea"'}>See all masterclasses</a></div></div>`}
+function showReport(name,email,status,scroll){
+ S.report={name,email,status};
+ const R=S.result,h=hardest(),strong=S.log.filter(l=>l.q2==="best"),rw=liveReward();
+ const msg={saved:`Thanks, ${escH(name)}. Irene will email you personally at <b>${escH(email)}</b> with your report and reward. Everything is here now too.`,
+  failed:"We couldn't save your details just now, but everything is here. Take a screenshot to keep it, or email irene@phronesisadvisory.com.",
+  preview:"Preview only: nothing is saved from this preview. On the live site, Irene receives these details and emails the player personally."}[status];
+ $("mailbox").innerHTML=`<div class="report" id="report"><p class="kicker">Your personal results report</p><h3>${escH(name)}, here's how you led Corella</h3>
+ <p class="mstat ${status}" role="status">${msg}</p>
+ <div class="rgrid"><div>Team title<b>${escH(R.title)}</b></div><div>Keys<b>${R.keys} of ${SCORED.length}</b></div><div>Verdict<b>${R.win?"Escaped":"Fell"}</b></div></div>
+ <p>${escH(R.headline)}. ${escH(R.whyText)}</p>
+ <h4>Your strongest decisions</h4>${strong.length?`<ul>${strong.slice(0,5).map(l=>`<li>${escH(l.q)}</li>`).join("")}</ul>${strong.length>5?`<p class="note">And ${strong.length-5} more.</p>`:""}`:`<p>None this time. The decisions below are the place to start.</p>`}
+ <h4>${h.length===1?"Your hardest decision":h.length?`Your ${h.length} hardest decisions`:"Your hardest decisions"}</h4>
+ ${h.length?h.map((l,i)=>`<div class="hard"><b>${i+1}. ${escH(l.q)}</b>${l.best?`<p><span class="lbl">Stronger call</span>${escH(l.best)}</p>`:""}<p><span class="lbl">Why</span>${escH(l.lesson)}</p><p><a class="btn bk" href="${LINKS[l.ch-1]}" target="_blank" rel="noopener">Masterclass ${l.ch}: ${escH(CH[l.ch-1])}</a></p></div>`).join(""):`<p>You made a strong call every time. Take it further in the Leadership masterclasses: <a href="${LUMA}" target="_blank" rel="noopener"><b>see all 10</b></a>.</p>`}
+ <p class="cert">Every masterclass participant receives a certificate of completion.</p>
+ ${rw?rewardHTML(rw,status):""}
+ <p>Want the thinking behind every decision? <a href="${WAITLIST}" target="_blank" rel="noopener"><b>Join the book waitlist</b></a>.</p></div>`;
+ if(scroll)$("report").scrollIntoView({behavior:"smooth",block:"start"});
+ if(rw&&rw.eb)setTimeout(loadEbCode,scroll?1500:0);
+}
+document.addEventListener("click",e=>{const a=e.target.closest(".openpriv");if(!a)return;e.preventDefault();const d=$("privacy");d.open=true;d.scrollIntoView({behavior:"smooth",block:"start"})});
 function end(fell){
  if(fell&&!S.fellDay)S.fellDay=DAY[S.node]||1;S.leftPrev=S.leftPrev??leftOf();
  if(!S.ended){S.acts.push([fell?"Final":ACT.stage,snap()]);S.ended=true}S.node="end";S.room="stage";drawRoom("stage");hud();
@@ -599,6 +721,7 @@ function end(fell){
  const win=!fell&&S.t>=40&&S.v>=40&&S.r>0&&S.keys>=NEED;
  const title=!win?"Feature Factory":S.keys>=16?"Empowered Product Team":S.keys>=13?"Outcome-Focused Team":"Getting There";
  if(!S.sentEnd){S.sentEnd=true;T.send("end",{win,keys:S.keys,title,fellDay:S.fellDay||null})}
+ const whyCode=fell?(S.r<=0?"cash":S.t<=0?"trust":"value"):win?"win":S.keys<NEED?"keys":"low";
  const why=fell?(S.r<=0?"Corella ran out of cash before the 90 days were up.":S.t<=0?"Customers lost all trust and left in their thousands.":"The business value collapsed and the investors walked."):win?"Corella makes it through the 90 days.":S.keys<NEED?"You reached the exit without enough keys.":"You made it to day 90, but trust or value finished below 40.";
  const epi=[
   F("apology")?"Margaret got her money back. She now runs scam-awareness mornings at her bowls club, with Corella's care team.":"Margaret moved her pension to a Big Four bank. People still ask her about it at the shops.",
@@ -607,11 +730,13 @@ function end(fell){
   S.v>=60?"Marcus closes the Series E. The term sheet mentions “product discipline”.":"The Series E slips by six months. Marcus is on the phone to investors every day.",
   F("conditions")?"Conditions on Corella's licence stay for a year.":F("open")?"The regulator lists Corella as an example of a credible scam response.":"The regulator keeps Corella on monthly check-ins.",
   F("pom")?"Six months later, the teams own outcomes, and scam losses are reported in every all-staff meeting.":"Six months later, the old habits creep back. Jax has a new campaign."];
+ S.result={win,title,why:whyCode,whyText:why,headline:win?"You got Corella out of the spiral":"Corella fell off the tightrope",keys:S.keys,t:S.t,v:S.v,r:Math.max(0,S.r),answers:Object.fromEntries(S.log.filter(l=>l.node).map(l=>[l.node,l.q2]))};
  const weak=[...new Set(S.log.filter(l=>l.q2!=="best").map(l=>l.ch))].sort((a,b)=>a-b);
  const recs=weak.length?weak:[8,9,10];
  app.innerHTML=`<div class="card"><p class="kicker">Day 90 · The verdict</p><h2>${win?"You got Corella out of the spiral":"Corella fell off the tightrope"}</h2>
  <p>${why} Trust ${S.t}, value ${S.v}, runway ${Math.max(0,S.r)} months, ${S.keys} of ${SCORED.length} keys.</p>
  <div class="pills"><span class="pill">Your team title: ${title}</span></div>
+ <div id="mailbox">${mailCard()}</div>
  <div class="next"><p class="kicker" style="color:#cfc8ea">Your next step</p><h3>${weak.length?"Sharpen the call you found hardest":"Take it to the leadership table"}</h3>
   <p>Masterclass ${recs[0]}: <b>${CH[recs[0]-1]}</b>${SUBS[recs[0]-1]?` (${SUBS[recs[0]-1]})`:""}. A live online masterclass with Irene Liakos, based on the chapter behind this decision. ${recs[0]<=7?"Foundations run on weeknights at 5:30pm Sydney time, 25 January to 5 February.":"Leadership runs on 20 and 21 February."}</p>
   <div class="ctas"><a class="btn primary" href="${LINKS[recs[0]-1]}" target="_blank" rel="noopener">Book Masterclass ${recs[0]}</a><a class="btn ghost" href="${LUMA}" target="_blank" rel="noopener">See all 10 masterclasses</a></div>
@@ -626,6 +751,7 @@ function end(fell){
  <div class="bookcta">Want the thinking behind every decision? <a href="${BOOK}" target="_blank" rel="noopener"><b>Read about the book</b></a> and <a href="${WAITLIST}" target="_blank" rel="noopener"><b>join the waitlist</b></a>.</div>
  <details><summary>Review your decisions</summary><ol>${S.log.map(l=>`<li><b>${l.q}</b><br>${l.t}${l.q2!=="best"&&l.best?`<br><span style="color:var(--soft)">Stronger: ${l.best}</span>`:""}</li>`).join("")}</ol></details>
  <p class="note">Corella Bank, its people and every figure in this story are fictional.</p></div>`;
+ if(S.report)showReport(S.report.name,S.report.email,S.report.status,false);else wireMail();
  $("again").onclick=()=>{reset();paint(true)};
  $("copy").onclick=()=>{const t=`I played Corella Bank: 90 Days, a product management escape room. Result: ${title}, ${S.keys}/${SCORED.length} keys. Can your product team do better? ${location.href.split('#')[0]}`;
   navigator.clipboard.writeText(t).then(()=>$("copied").textContent="Copied. Paste it into a post or your team chat.").catch(()=>$("copied").textContent=t)};
@@ -635,12 +761,13 @@ $("found").innerHTML=CH.slice(0,7).map((c,i)=>`<li><a href="${LINKS[i]}" target=
 $("lead").innerHTML=CH.slice(7).map((c,i)=>`<li><a href="${LINKS[i+7]}" target="_blank" rel="noopener">${c}</a>${SUBS[i+7]?`<br><span class="sub">${SUBS[i+7]}</span>`:""}</li>`).join("");
 $("inv").href=INVOICE;
 const days=Math.ceil((new Date("2027-01-17T23:59:59+11:00")-Date.now())/864e5);
-if(days>0)$("ebTitle").textContent=`Early bird: save up to 20%, ${days} day${days===1?"":"s"} left`;else{$("ebTitle").textContent="Book your place";$("ebText").textContent="Choose single masterclasses or the full Foundations and Leadership series."}
+if(days>0)$("ebTitle").textContent=`Early bird: save up to 20%, ${days} day${days===1?"":"s"} left`;else{$("ebTitle").textContent="Book your place";$("ebText").innerHTML='Want to save more? Book all 7 Foundations masterclasses and save 20%. Book all 10 masterclasses and get up to 25% off. Email <a href="mailto:irene@phronesisadvisory.com"><b>irene@phronesisadvisory.com</b></a> to ask for a discount code or an invoice. Places are limited.'}
 reset();paint(false);
 $("hgo").onclick=startGame;
 T.send("open",{src:T.src});
 document.addEventListener("click",e=>{const el=e.target.closest("a,button");if(!el)return;
  const where=el.closest(".next")?"next":el.id==="ebbar"?"top":el.closest("#series")?"list":el.closest(".deeper")?"deeper":el.closest(".plan,.rec,.bookcta")?"results":el.closest("#book")?"book":el.closest(".ctas")&&S.node==="end"?"results":"page";
+ if(el.dataset.r){T.send("click",{target:(el.dataset.r+"@report").slice(0,20)});return}
  let t="";const href=el.getAttribute("href")||"";
  if(el.tagName==="A"){const i=LINKS.indexOf(href);
   if(i>=0&&href!==LUMA)t="mc"+(i+1);else if(href===LUMA)t="mcAll";else if(href.startsWith("mailto:"))t="invoice";else if(href===WAITLIST)t="waitlist";else if(href===BOOK)t="book";else if(href==="#series")t="seeSeries";else if(href==="#book")t="aboutBook";else return}

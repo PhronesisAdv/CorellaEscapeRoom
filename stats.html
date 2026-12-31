@@ -53,8 +53,8 @@ button{font:inherit;font-weight:700;background:var(--gold);color:var(--ink);bord
 const NODE={d1:"1. Public response",pestel:"2. PESTEL sort",d3:"3. CEO's Scam Shield demand",d4:"4. Customer interviews",forces:"5. Forces of Progress",d5:"6. Root cause",delight:"7. Delight Grid",d6:"8. Experiment",gist:"9. Confidence Meter",d7:"10. Next GIST Step",d8:"11. AI vendor offer",d9:"12. Responding to Nimbus",lock:"13. Board pack code",d10:"14. Profit lever",d11:"15. Pricing Corella Plus",d12:"16. Regulator hearing",d13:"17. Town hall"};
 const ACTS=[["war","Act 1 War room"],["care","Act 2 Care centre"],["studio","Act 3 Design studio"],["eng","Act 4 Engineering bay"],["board","Act 5 Boardroom"],["stage","Act 6 The stage"]];
 const MC=["The Product Foundation","Understanding Context","Product Vision and Strategy","Product Discovery","Product Design and Experiment","Prioritisation and Roadmaps","Product Teams","Product Financials","Pricing and Monetisation","Product Operating Model"];
-const CLICK={mcAll:"All masterclasses list",invoice:"Book all 10 by invoice",waitlist:"Book waitlist",book:"Read about the book",seeSeries:"See the masterclasses",aboutBook:"About the book",copy:"Copy my result",again:"Play again"};
-const WHERE={next:"next-step card",top:"early bird strip",list:"series list",deeper:"after a decision",results:"results screen",book:"book section",page:"page"};
+const CLICK={mcAll:"All masterclasses list",invoice:"Book all 10 by invoice",waitlist:"Book waitlist",book:"Read about the book",seeSeries:"See the masterclasses",aboutBook:"About the book",copy:"Copy my result",again:"Play again",reward:"Reward: see the masterclasses",rewardClaim:"Reward: email Irene"};
+const WHERE={report:"report and reward",next:"next-step card",top:"early bird strip",list:"series list",deeper:"after a decision",results:"results screen",book:"book section",page:"page"};
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const $=id=>document.getElementById(id),out=$("out");
 const pct=(a,b)=>b?Math.round(a/b*100):0;
@@ -78,6 +78,10 @@ function show(s){
  <div class="card" style="margin-top:16px"><h2>How far players get</h2>
   ${funnel.map(([n,v])=>`<div class="row"><span>${esc(n)}</span><div class="bar"><i style="width:${pct(v,top)}%"></i></div><span>${v} · ${pct(v,top)}%</span></div>`).join("")}
   <p class="note">Each bar is a share of all visits. The biggest drop between two bars shows where people stop playing.</p></div>
+ <div class="card"><h2>Email step and reward</h2>
+  ${[["Saw the email step",s.email?.seen||0],["Submitted their email",s.email?.submitted||0],["Saw the early bird code",s.email?.ebShown||0],["Ticked a bundle they want",s.email?.interested||0],["Clicked the reward",s.email?.rewardClicks||0]].map(([n,v])=>`<div class="row"><span>${esc(n)}</span><div class="bar"><i style="width:${pct(v,Math.max(1,s.email?.seen||0))}%"></i></div><span>${v} · ${pct(v,s.email?.seen||0)}%</span></div>`).join("")}
+  <p class="note">Shares are of the players who saw the email step. These counts are anonymous: no names or emails are on this page.</p>
+  <form id="cf"><input id="ck" type="password" placeholder="Contacts key" aria-label="Contacts key" autocomplete="off"><button>Download leads spreadsheet (CSV)</button></form><p class="note" id="cmsg">Everyone who gave their email, what they want to book, and their results and recommended masterclasses. Uses the CONTACTS_KEY set in Netlify, which is separate from the stats key.</p></div>
  <div class="grid2">
   <div class="card"><h2>Clicks</h2>${clicks.length?`<div class="scroll"><table><tr><th>Link</th><th>Where</th><th>Players</th></tr>${clicks.map(([c,v])=>{const [n,w]=label(c);return `<tr><td>${esc(n)}</td><td>${esc(w)}</td><td>${v}</td></tr>`}).join("")}</table></div>`:`<p class="note">No clicks yet.</p>`}</div>
   <div class="card"><h2>Where players came from</h2><div class="scroll"><table><tr><th>Source</th><th>Visits</th></tr>${Object.entries(s.sources).sort((a,b)=>b[1]-a[1]).map(([k,v])=>`<tr><td>${esc(k)}</td><td>${v}</td></tr>`).join("")}</table></div>
@@ -91,6 +95,13 @@ function show(s){
   <div class="card"><h2>Visits by day</h2><div class="scroll"><table><tr><th>Day</th><th>Visits</th></tr>${Object.entries(s.byDay).sort((a,b)=>b[0].localeCompare(a[0])).map(([k,v])=>`<tr><td>${esc(k)}</td><td>${v}</td></tr>`).join("")}</table></div></div>
  </div>
  <p class="note">Since ${esc(s.since)}. Bookings happen on Luma, so this page shows clicks to each masterclass, not completed bookings.</p>`;
+ $("cf").addEventListener("submit",async e=>{e.preventDefault();const k=$("ck").value.trim();if(!k)return;$("cmsg").textContent="Preparing…";
+  try{const r=await fetch("/api/contacts",{headers:{"x-contacts-key":k}});
+   if(r.status===401){$("cmsg").innerHTML=`<span class="err">That key doesn't match the CONTACTS_KEY set in Netlify.</span>`;return}
+   if(!r.ok)throw new Error(r.status);
+   const url=URL.createObjectURL(await r.blob()),a=document.createElement("a");a.href=url;a.download=`corella-leads-${new Date().toISOString().slice(0,10)}.csv`;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),2000);
+   $("cmsg").textContent="Downloaded. Keep the file somewhere private."}
+  catch(err){$("cmsg").innerHTML=`<span class="err">Couldn't download the contacts (${esc(err.message)}).</span>`}});
 }
 $("f").addEventListener("submit",async e=>{e.preventDefault();const key=$("k").value.trim();if(!key)return;
  try{sessionStorage.setItem("statsKey",key)}catch(e){}

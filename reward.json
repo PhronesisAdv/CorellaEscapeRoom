@@ -1,0 +1,24 @@
+{
+  "_help": "Edit the reward wording and dates here. Never put a discount code in this file or anywhere on the site: it is public. The early bird code is kept privately in Netlify as EARLYBIRD_CODE and only appears in the final report for players who finish the game. The early bird line disappears after its endsAt time (Sydney time, +11:00 in summer). Irene sends bundle codes and invoices personally.",
+  "title": "Your exclusive reward",
+  "intro": "Because you made it to the end, these savings are yours.",
+  "earlyBird": {
+    "label": "Early bird: 20% off any single masterclass",
+    "endsAt": "2027-01-17T23:59:59+11:00",
+    "endsText": "Sunday 17 January, 11:59pm Sydney time",
+    "howTo": "Use it when you book any single masterclass on Luma.",
+    "fallback": "Email Irene and she'll send you the early bird code."
+  },
+  "bundles": [
+    {
+      "label": "Book all 7 Foundations masterclasses and save 20%"
+    },
+    {
+      "label": "Book all 10 Foundations and Leadership masterclasses and save 25%"
+    }
+  ],
+  "places": "Places in each masterclass are limited.",
+  "interestQuestion": "Want to save more? Tick any bundle and Irene will email you personally with a code or an invoice.",
+  "followUp": "Irene will email you personally about the bundles you ticked, with your code or an invoice.",
+  "claimNote": "Interested in a bundle? Email Irene and she'll send you a code or an invoice."
+}
